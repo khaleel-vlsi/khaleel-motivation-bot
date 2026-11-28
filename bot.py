@@ -16,12 +16,7 @@ from moviepy.editor import (
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 PIXABAY_API_KEY = os.environ["PIXABAY_API_KEY"]
 MODE = os.environ.get("VIDEO_MODE", "long")  # "short" (9:16) or "long" (16:9)
-VOICE = "te-IN-MohanNeural"  # Clear, deep Telugu motivational male voice
-
-# Download official Google Noto Sans Telugu font so Telugu letters render cleanly
-FONT_PATH = "NotoSansTelugu-Bold.ttf"
-if not os.path.exists(FONT_PATH):
-    font_url = "https://github.com"
+FONT_PATH = "/usr/share/fonts/truetype/noto/NotoSansTelugu-Bold.ttf"
     with open(FONT_PATH, "wb") as f:
         f.write(requests.get(font_url).content)
 
