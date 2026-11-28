@@ -18,7 +18,7 @@ PIXABAY_API_KEY = os.environ["PIXABAY_API_KEY"]
 MODE = os.environ.get("VIDEO_MODE", "long")
 VOICE = "te-IN-MohanNeural"
 
-# Automatically locate the installed Noto Sans Telugu font on Ubuntu
+# Locate installed Noto Sans Telugu font on Ubuntu
 telugu_fonts = glob.glob("/usr/share/fonts/**/NotoSansTelugu*.ttf", recursive=True)
 FONT_PATH = next(iter(telugu_fonts)) if telugu_fonts else "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 print("Using font:", FONT_PATH)
@@ -137,25 +137,43 @@ with open("captions.srt", "r", encoding="utf-8") as f:
     blocks = f.read().strip().split("\n\n")
 
 sub_clips = [base_video]
-font_sub = ImageFont.truetype(FONT_PATH, 38 if is_short else 42)
-y_pos = int(H * 0.72) if is_short else 580
+font_sub = ImageFont.truetype(FONT_PATH, 40 if is_short else 44)
+y_pos = int(H * 0.72) if is_short else 570
 
 for idx, b in enumerate(blocks):
     lines = b.split("\n")
-    if len(lines) >= 3 and "-->" in lines:
-        parts = lines.split("-->")
-        start_s = srt_time_to_sec(parts.strip())
-        end_s = min(srt_time_to_sec(parts.strip()), target_duration)
-        text = " ".join(lines[2:]).strip()
-        if end_s <= start_s:
-            continue
-        cap_img = Image.new("RGBA", (W, 130), (0, 0, 0, 185))
-        d = ImageDraw.Draw(cap_img)
-        d.text((W//2, 65), text[:45], fill=(255, 220, 40, 255), font=font_sub, anchor="mm")
-        cap_path = f"sub_{idx}.png"
-        cap_img.save(cap_path)
-        sub_clips.append(ImageClip(cap_path).set_start(start_s).set_duration(end_s - start_s).set_position(("center", y_pos)))
+    if len(lines) >= 3:
+        it = iter(lines)
+        next(it)
+        timestamp_line = next(it)
+        text = " ".join(it).strip()
+        if "-->" in timestamp_line and text:
+            start_str, end_str = timestamp_line.split("-->")
+            start_s = srt_time_to_sec(start_str.strip())
+            end_s = min(srt_time_to_sec(end_str.strip()), target_duration)
+            if end_s <= start_s:
+                continue
+            cap_img = Image.new("RGBA", (W, 130), (0, 0, 0, 195))
+            d = ImageDraw.Draw(cap_img)
+            d.text(
+                (W // 2, 65),
+                text[:42],
+                fill=(255, 225, 45, 255),
+                font=font_sub,
+                anchor="mm",
+                stroke_width=2,
+                stroke_fill=(0, 0, 0, 255)
+            )
+            cap_path = f"sub_{idx}.png"
+            cap_img.save(cap_path)
+            sub_clips.append(
+                ImageClip(cap_path)
+                .set_start(start_s)
+                .set_duration(end_s - start_s)
+                .set_position(("center", y_pos))
+            )
 
+print(f"Added {len(sub_clips) - 1} burned-in Telugu subtitle overlays!")
 final_video = CompositeVideoClip(sub_clips).set_audio(final_audio)
 final_video.write_videofile("youtube_ready_video.mp4", fps=24, codec="libx264", audio_codec="aac")
 
