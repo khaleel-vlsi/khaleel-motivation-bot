@@ -1,4 +1,4 @@
-import os, json, asyncio, requests, edge_tts
+import os, glob, json, asyncio, requests, edge_tts
 import numpy as np
 from scipy.io.wavfile import write as write_wav
 from PIL import Image, ImageDraw, ImageFont
@@ -15,10 +15,13 @@ from moviepy.editor import (
 
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 PIXABAY_API_KEY = os.environ["PIXABAY_API_KEY"]
-MODE = os.environ.get("VIDEO_MODE", "long")  # "short" (9:16) or "long" (16:9)
-FONT_PATH = "/usr/share/fonts/truetype/noto/NotoSansTelugu-Bold.ttf"
-    with open(FONT_PATH, "wb") as f:
-        f.write(requests.get(font_url).content)
+MODE = os.environ.get("VIDEO_MODE", "long")
+VOICE = "te-IN-MohanNeural"
+
+# Automatically locate the installed Noto Sans Telugu font on Ubuntu
+telugu_fonts = glob.glob("/usr/share/fonts/**/NotoSansTelugu*.ttf", recursive=True)
+FONT_PATH = next(iter(telugu_fonts)) if telugu_fonts else "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+print("Using font:", FONT_PATH)
 
 past_topics = open("history.txt", encoding="utf-8").read() if os.path.exists("history.txt") else ""
 
@@ -72,7 +75,6 @@ voice_audio = AudioFileClip("voice.mp3")
 target_duration = min(voice_audio.duration, 58.0) if is_short else voice_audio.duration
 voice_audio = voice_audio.subclip(0, target_duration)
 
-# Synthesize mood-matched ambient motivational music bed automatically
 def generate_mood_music(mood, duration_sec, filename="auto_bgm.wav"):
     sr = 22050
     t = np.linspace(0, duration_sec, int(sr * duration_sec), endpoint=False)
@@ -91,7 +93,6 @@ def generate_mood_music(mood, duration_sec, filename="auto_bgm.wav"):
         chord = prog[i % len(prog)]
         bar_sig = sum(np.sin(2 * np.pi * f * local_t) for f in chord) / len(chord)
         wave[mask] = bar_sig * env
-    # Soft 11% volume so Telugu voiceover stays crystal clear
     audio_int16 = np.int16(wave * 0.11 * 32767)
     write_wav(filename, sr, audio_int16)
 
