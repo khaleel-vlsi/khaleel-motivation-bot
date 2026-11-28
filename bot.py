@@ -18,7 +18,6 @@ PIXABAY_API_KEY = os.environ["PIXABAY_API_KEY"]
 MODE = os.environ.get("VIDEO_MODE", "long")
 VOICE = "te-IN-MohanNeural"
 
-# Locate installed Noto Sans Telugu font on Ubuntu
 telugu_fonts = glob.glob("/usr/share/fonts/**/NotoSansTelugu*.ttf", recursive=True)
 FONT_PATH = next(iter(telugu_fonts)) if telugu_fonts else "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 print("Using font:", FONT_PATH)
@@ -179,9 +178,7 @@ print(f"Added {len(sub_clips) - 1} burned-in Telugu subtitle overlays!")
 final_video = CompositeVideoClip(sub_clips).set_audio(final_audio)
 final_video.write_videofile("youtube_ready_video.mp4", fps=24, codec="libx264", audio_codec="aac")
 
-# ==========================================================
-# ADVANCED STUDIO-GRADE AI THUMBNAIL GENERATOR (1280x720)
-# ==========================================================
+# Advanced Studio-Grade AI Thumbnail Generator (1280x720)
 thumb_bg = None
 try:
     t_prompt = pkg.get("thumb_prompt", "lone warrior silhouette standing on dark cliff facing golden sunrise storm clouds, dramatic rim lighting")
@@ -209,3 +206,7 @@ if thumb_bg is None:
             img_url = next(iter(hits)).get("largeImageURL")
             with open("bg.jpg", "wb") as f:
                 f.write(requests.get(img_url).content)
+            thumb_bg = Image.open("bg.jpg").convert("RGB").resize((1280, 720))
+    except Exception as e:
+        print("Pixabay thumb fallback:", e)
+
