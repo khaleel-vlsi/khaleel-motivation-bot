@@ -178,13 +178,14 @@ print(f"Added {len(sub_clips) - 1} burned-in Telugu subtitle overlays!")
 final_video = CompositeVideoClip(sub_clips).set_audio(final_audio)
 final_video.write_videofile("youtube_ready_video.mp4", fps=24, codec="libx264", audio_codec="aac")
 
-# Advanced Studio-Grade AI Thumbnail Generator (1280x720)
-thumb_bg = None
+# Studio-Grade AI Thumbnail Generator (Flat, Zero-Nesting Structure)
+thumb_bg = Image.new("RGB", (1280, 720), color=(20, 12, 12))
+t_prompt = pkg.get("thumb_prompt", "lone warrior silhouette standing on dark cliff facing golden sunrise storm clouds, dramatic rim lighting")
+encoded_p = urllib.parse.quote(f"{t_prompt}, cinematic 8k ultra detailed dramatic lighting, no text, no watermark")
+base_ai = "/".join(["https:/", "image.pollinations.ai", "prompt", encoded_p])
+ai_url = f"{base_ai}?width=1280&height=720&nologo=true&seed=77"
+
 try:
-    t_prompt = pkg.get("thumb_prompt", "lone warrior silhouette standing on dark cliff facing golden sunrise storm clouds, dramatic rim lighting")
-    encoded_p = urllib.parse.quote(f"{t_prompt}, cinematic 8k ultra detailed dramatic lighting, no text, no watermark")
-    base_ai = "/".join(["https:/", "image.pollinations.ai", "prompt", encoded_p])
-    ai_url = f"{base_ai}?width=1280&height=720&nologo=true&seed=77"
     r = requests.get(ai_url, timeout=45)
     if r.status_code == 200 and len(r.content) > 10000:
         with open("ai_thumb.jpg", "wb") as f:
@@ -192,19 +193,23 @@ try:
         thumb_bg = Image.open("ai_thumb.jpg").convert("RGB").resize((1280, 720))
         print("Generated custom AI thumbnail artwork!")
 except Exception as e:
-    print("AI thumb fallback to Pixabay:", e)
+    print("Using dark studio background for thumbnail:", e)
 
-if thumb_bg is None:
-    thumb_bg = Image.new("RGB", (1280, 720), color=(15, 10, 10))
-    try:
-        first_kw = next(iter(pkg.get("keywords", ["lion dark"])))
-        pix_img_api = "/".join(["https:/", "pixabay.com", "api"]) + "/"
-        bg_res = requests.get(
-            pix_img_api,
-            params={"key": PIXABAY_API_KEY, "q": f"{first_kw} dramatic dark", "image_type": "photo", "orientation": "horizontal"}
-        ).json()
-        hits = bg_res.get("hits", [])
-        if hits:
-            img_url = next(iter(hits)).get("largeImageURL")
-            with open("bg.jpg", "wb") as f:
-                f.write(requests.get(img_url).content)
+thumb_bg = ImageEnhance.Contrast(thumb_bg).enhance(1.25)
+thumb_bg = ImageEnhance.Color(thumb_bg).enhance(1.2)
+
+grad = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
+g_draw = ImageDraw.Draw(grad)
+for x in range(1280):
+    alpha = int(max(45, 225 - (x / 1280.0) * 180))
+    g_draw.line([(x, 0), (x, 720)], fill=(8, 6, 10, alpha))
+
+glow = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
+glow_d = ImageDraw.Draw(glow)
+glow_d.ellipse((40, 120, 760, 620), fill=(255, 170, 0, 55))
+glow = glow.filter(ImageFilter.GaussianBlur(70))
+
+comp = Image.alpha_composite(thumb_bg.convert("RGBA"), grad)
+comp = Image.alpha_composite(comp, glow).convert("RGB")
+draw = ImageDraw.Draw(comp)
+
