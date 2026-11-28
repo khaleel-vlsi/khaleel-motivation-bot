@@ -1,3 +1,7 @@
+      - name: Install Telugu fonts
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-core
+      - name: Install dependencies
+        run: pip install google-genai edge-tts requests google-api-python-client google-auth-oauthlib pillow scipy moviepy==1.0.3
 name: Telugu Motivation Auto Publisher
 on:
   schedule:
