@@ -102,7 +102,7 @@ bgm_audio = AudioFileClip("auto_bgm.wav")
 final_audio = CompositeAudioClip([voice_audio, bgm_audio])
 
 clips, total_vid_time, clip_count = [], 0, 0
-base_endpoint = "https://pixabay.com" + "/api/videos/"
+base_endpoint = "/".join(["https:/", "pixabay.com", "api", "videos"]) + "/"
 for kw in pkg.get("keywords", ["lion", "sunrise mountain", "running athlete", "storm"]):
     if total_vid_time >= target_duration:
         break
@@ -183,7 +183,8 @@ thumb_bg = None
 try:
     t_prompt = pkg.get("thumb_prompt", "lone warrior silhouette standing on dark cliff facing golden sunrise storm clouds, dramatic rim lighting")
     encoded_p = urllib.parse.quote(f"{t_prompt}, cinematic 8k ultra detailed dramatic lighting, no text, no watermark")
-    ai_url = f"https://pollinations.ai{encoded_p}?width=1280&height=720&nologo=true&seed=77"
+    base_ai = "/".join(["https:/", "image.pollinations.ai", "prompt", encoded_p])
+    ai_url = f"{base_ai}?width=1280&height=720&nologo=true&seed=77"
     r = requests.get(ai_url, timeout=45)
     if r.status_code == 200 and len(r.content) > 10000:
         with open("ai_thumb.jpg", "wb") as f:
@@ -197,8 +198,9 @@ if thumb_bg is None:
     thumb_bg = Image.new("RGB", (1280, 720), color=(15, 10, 10))
     try:
         first_kw = next(iter(pkg.get("keywords", ["lion dark"])))
+        pix_img_api = "/".join(["https:/", "pixabay.com", "api"]) + "/"
         bg_res = requests.get(
-            "https://pixabay.com" + "/api/",
+            pix_img_api,
             params={"key": PIXABAY_API_KEY, "q": f"{first_kw} dramatic dark", "image_type": "photo", "orientation": "horizontal"}
         ).json()
         hits = bg_res.get("hits", [])
@@ -206,7 +208,3 @@ if thumb_bg is None:
             img_url = next(iter(hits)).get("largeImageURL")
             with open("bg.jpg", "wb") as f:
                 f.write(requests.get(img_url).content)
-            thumb_bg = Image.open("bg.jpg").convert("RGB").resize((1280, 720))
-    except Exception as e:
-        print("Pixabay thumb fallback:", e)
-
