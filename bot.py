@@ -1,7 +1,7 @@
-import os, glob, json, asyncio, requests, edge_tts
+import os, glob, json, urllib.parse, asyncio, requests, edge_tts
 import numpy as np
 from scipy.io.wavfile import write as write_wav
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter
 Image.ANTIALIAS = Image.LANCZOS
 
 from google import genai
@@ -35,6 +35,8 @@ prompt = f"""You write #1 viral, goosebumps-inducing Telugu motivational speeche
 Invent ONE brand-new, high-retention life-changing motivational topic (never repeat: {past_topics[-1200:]}).
 Return ONLY valid JSON with these exact keys:
 - "title": high-CTR Telugu + English title under 55 characters
+- "thumb_text": powerful 3 to 5 word Telugu thumbnail hook in Telugu script (e.g. "ఒంటరిగా పోరాడు గెలుపు నీదే")
+- "thumb_prompt": dramatic, cinematic 8k digital art prompt for thumbnail background (e.g. "lone silhouette warrior standing on dark cliff facing giant golden glowing sun through storm clouds, dramatic rim lighting, epic mood, no text")
 - "mood": choose ONE word from ["epic", "emotional", "calm"] matching the speech emotion
 - "description": emotional Telugu YouTube description with motivational hashtags
 - "tags": list of 10 Telugu & English motivational tags
@@ -177,29 +179,33 @@ print(f"Added {len(sub_clips) - 1} burned-in Telugu subtitle overlays!")
 final_video = CompositeVideoClip(sub_clips).set_audio(final_audio)
 final_video.write_videofile("youtube_ready_video.mp4", fps=24, codec="libx264", audio_codec="aac")
 
-creds = Credentials.from_authorized_user_info(json.loads(os.environ["YOUTUBE_TOKEN"]))
-youtube = build("youtube", "v3", credentials=creds)
+# ==========================================================
+# ADVANCED STUDIO-GRADE AI THUMBNAIL GENERATOR (1280x720)
+# ==========================================================
+thumb_bg = None
+try:
+    t_prompt = pkg.get("thumb_prompt", "lone warrior silhouette standing on dark cliff facing golden sunrise storm clouds, dramatic rim lighting")
+    encoded_p = urllib.parse.quote(f"{t_prompt}, cinematic 8k ultra detailed dramatic lighting, no text, no watermark")
+    ai_url = f"https://pollinations.ai{encoded_p}?width=1280&height=720&nologo=true&seed=77"
+    r = requests.get(ai_url, timeout=45)
+    if r.status_code == 200 and len(r.content) > 10000:
+        with open("ai_thumb.jpg", "wb") as f:
+            f.write(r.content)
+        thumb_bg = Image.open("ai_thumb.jpg").convert("RGB").resize((1280, 720))
+        print("Generated custom AI thumbnail artwork!")
+except Exception as e:
+    print("AI thumb fallback to Pixabay:", e)
 
-final_title = (pkg.get("title", "Telugu Motivation") + extra_tag)[:98]
-vid_res = youtube.videos().insert(
-    part="snippet,status",
-    body={
-        "snippet": {
-            "title": final_title,
-            "description": pkg.get("description", ""),
-            "tags": pkg.get("tags", []),
-            "categoryId": "22"
-        },
-        "status": {"privacyStatus": "public"}
-    },
-    media_body=MediaFileUpload("youtube_ready_video.mp4", chunksize=-1, resumable=True)
-).execute()
-
-vid_id = vid_res.get("id")
-youtube.captions().insert(
-    part="snippet",
-    body={"snippet": {"videoId": vid_id, "language": "te", "name": "Telugu", "isDraft": False}},
-    media_body=MediaFileUpload("captions.srt", mimetype="application/octet-stream")
-).execute()
-
-print(f"PUBLISHED TELUGU {MODE.upper()} VIDEO:", vid_id)
+if thumb_bg is None:
+    thumb_bg = Image.new("RGB", (1280, 720), color=(15, 10, 10))
+    try:
+        first_kw = next(iter(pkg.get("keywords", ["lion dark"])))
+        bg_res = requests.get(
+            "https://pixabay.com" + "/api/",
+            params={"key": PIXABAY_API_KEY, "q": f"{first_kw} dramatic dark", "image_type": "photo", "orientation": "horizontal"}
+        ).json()
+        hits = bg_res.get("hits", [])
+        if hits:
+            img_url = next(iter(hits)).get("largeImageURL")
+            with open("bg.jpg", "wb") as f:
+                f.write(requests.get(img_url).content)
