@@ -102,9 +102,10 @@ def generate_cinematic_bgm(mood, duration_sec, filename="auto_bgm.wav"):
         mask = (t >= start) & (t < start + bar_len)
         local_t = t[mask] - start
         chord = prog[i % len(prog)]
+        root_freq = next(iter(chord))
         pad_env = np.sin(np.pi * np.minimum(local_t / bar_len, 1.0)) ** 0.55
         pad = sum(np.sin(2 * np.pi * f * local_t) + 0.35 * np.sin(2 * np.pi * (f * 2) * local_t) for f in chord) / len(chord)
-        sub_bass = 0.85 * np.sin(2 * np.pi * (chord * 0.5) * local_t) * np.exp(-local_t * 0.8)
+        sub_bass = 0.85 * np.sin(2 * np.pi * (root_freq * 0.5) * local_t) * np.exp(-local_t * 0.8)
         arp = np.zeros_like(local_t)
         for step_idx in range(8):
             note_start = step_idx * 0.5
@@ -196,3 +197,6 @@ with open("captions.srt", "w", encoding="utf-8") as srt_out:
         d.multiline_text((W // 2, box_h // 2), wrapped, fill=(255, 230, 50, 255), font=font_sub, anchor="mm", align="center", stroke_width=2, stroke_fill=(0, 0, 0, 255))
         cap_path = f"sub_{idx}.png"
         cap_img.save(cap_path)
+        sub_clips.append(ImageClip(cap_path).set_start(cur_s).set_duration(end_s - cur_s).set_position(("center", y_sub)))
+        cur_s = end_s
+
