@@ -1,4 +1,4 @@
-import os, re, glob, time, json, textwrap, asyncio, requests, edge_tts
+import os, re, glob, time, json, random, textwrap, asyncio, requests, edge_tts
 from gtts import gTTS
 import numpy as np
 from scipy.io.wavfile import write as write_wav
@@ -8,7 +8,7 @@ Image.ANTIALIAS = Image.LANCZOS
 from google import genai
 from moviepy.editor import (
     VideoFileClip, AudioFileClip, ImageClip,
-    CompositeVideoClip, CompositeAudioClip, concatenate_videoclips
+    CompositeVideoClip, CompositeAudioClip, concatenate_videoclips, afx
 )
 
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
@@ -52,7 +52,6 @@ for m in client.models.list():
 if not pkg:
     raise RuntimeError("Gemini busy; will retry next scheduled run.")
 
-# Save video_meta.json immediately so upload.py always finds it
 final_title = (pkg.get("title", "Telugu Motivation") + extra_tag)[:95]
 meta_out = dict(title=final_title, description=pkg.get("description", ""), tags=pkg.get("tags", []), mode=MODE)
 json.dump(meta_out, open("video_meta.json", "w", encoding="utf-8"))
@@ -88,13 +87,14 @@ voice_audio = AudioFileClip("voice.mp3")
 target_duration = min(voice_audio.duration, 56.0) if is_short else voice_audio.duration
 voice_audio = voice_audio.subclip(0, target_duration)
 
-def generate_mood_music(mood, duration_sec, filename="auto_bgm.wav"):
+# Rich Cinematic Piano + Sub-Bass + String Pad Generator (24% Audible Mix)
+def generate_cinematic_bgm(mood, duration_sec, filename="auto_bgm.wav"):
     sr = 22050
     t = np.linspace(0, duration_sec, int(sr * duration_sec), endpoint=False)
     chords_map = {
-        "epic": [[110.0, 164.81, 220.0, 261.63], [87.31, 130.81, 174.61, 220.0], [130.81, 196.0, 261.63, 329.63], [98.0, 146.83, 196.0, 246.94]],
-        "emotional": [[130.81, 164.81, 196.0, 246.94], [110.0, 130.81, 164.81, 196.0], [87.31, 110.0, 130.81, 174.61], [98.0, 123.47, 146.83, 196.0]],
-        "calm": [[174.61, 220.0, 261.63, 329.63], [130.81, 164.81, 196.0, 246.94], [146.83, 174.61, 220.0, 261.63], [196.0, 246.94, 293.66, 349.23]]
+        "epic": [[110.0, 164.81, 220.0, 261.63, 329.63], [87.31, 130.81, 174.61, 220.0, 261.63], [130.81, 196.0, 261.63, 329.63, 392.0], [98.0, 146.83, 196.0, 246.94, 293.66]],
+        "emotional": [[130.81, 164.81, 196.0, 246.94, 329.63], [110.0, 130.81, 164.81, 196.0, 261.63], [87.31, 110.0, 130.81, 174.61, 220.0], [98.0, 123.47, 146.83, 196.0, 246.94]],
+        "calm": [[174.61, 220.0, 261.63, 329.63, 392.0], [130.81, 164.81, 196.0, 246.94, 293.66], [146.83, 174.61, 220.0, 261.63, 329.63], [196.0, 246.94, 293.66, 349.23, 440.0]]
     }
     prog = chords_map.get(mood, chords_map["epic"])
     bar_len = 4.0
@@ -102,14 +102,35 @@ def generate_mood_music(mood, duration_sec, filename="auto_bgm.wav"):
     for i, start in enumerate(np.arange(0, duration_sec, bar_len)):
         mask = (t >= start) & (t < start + bar_len)
         local_t = t[mask] - start
-        env = np.sin(np.pi * np.minimum(local_t / bar_len, 1.0)) ** 0.6
         chord = prog[i % len(prog)]
-        bar_sig = sum(np.sin(2 * np.pi * f * local_t) for f in chord) / len(chord)
-        wave[mask] = bar_sig * env
-    write_wav(filename, sr, np.int16(wave * 0.11 * 32767))
+        # Warm string pad + deep sub-bass octave
+        pad_env = np.sin(np.pi * np.minimum(local_t / bar_len, 1.0)) ** 0.55
+        pad = sum(np.sin(2 * np.pi * f * local_t) + 0.35 * np.sin(2 * np.pi * (f * 2) * local_t) for f in chord) / len(chord)
+        sub_bass = 0.85 * np.sin(2 * np.pi * (chord * 0.5) * local_t) * np.exp(-local_t * 0.8)
+        # Emotional piano arpeggio notes every 0.5s
+        arp = np.zeros_like(local_t)
+        for step_idx in range(8):
+            note_start = step_idx * 0.5
+            n_mask = (local_t >= note_start) & (local_t < note_start + 0.8)
+            nt = local_t[n_mask] - note_start
+            note_freq = chord[(step_idx + 1) % len(chord)] * 2.0
+            arp[n_mask] += 0.65 * np.exp(-nt * 3.8) * (np.sin(2 * np.pi * note_freq * nt) + 0.3 * np.sin(4 * np.pi * note_freq * nt))
+        wave[mask] = (pad * pad_env) + sub_bass + arp
+    peak = np.max(np.abs(wave)) or 1.0
+    wave = (wave / peak) * 0.24
+    write_wav(filename, sr, np.int16(wave * 32767))
 
-generate_mood_music(pkg.get("mood", "epic"), target_duration)
-final_audio = CompositeAudioClip([voice_audio, AudioFileClip("auto_bgm.wav")])
+# Use custom MP3s from music/ folder if uploaded, otherwise use rich 24% cinematic piano+bass synthesizer
+custom_tracks = glob.glob("music/*.mp3") + glob.glob("music/*.wav")
+if custom_tracks:
+    chosen_bgm = random.choice(custom_tracks)
+    print("Using custom motivational BGM track:", chosen_bgm, flush=True)
+    bgm_clip = afx.audio_loop(AudioFileClip(chosen_bgm), duration=target_duration).volumex(0.24)
+else:
+    generate_cinematic_bgm(pkg.get("mood", "epic"), target_duration)
+    bgm_clip = AudioFileClip("auto_bgm.wav")
+
+final_audio = CompositeAudioClip([voice_audio.volumex(1.15), bgm_clip])
 
 clips, total_vid_time, clip_count = [], 0.0, 0
 vid_api = "/".join(["https:/", "pixabay.com", "api", "videos"]) + "/"
@@ -182,29 +203,3 @@ with open("captions.srt", "w", encoding="utf-8") as srt_out:
             fill=(255, 230, 50, 255),
             font=font_sub,
             anchor="mm",
-            align="center",
-            stroke_width=2,
-            stroke_fill=(0, 0, 0, 255)
-        )
-        cap_path = f"sub_{idx}.png"
-        cap_img.save(cap_path)
-        sub_clips.append(ImageClip(cap_path).set_start(cur_s).set_duration(end_s - cur_s).set_position(("center", y_sub)))
-        cur_s = end_s
-
-print(f"3. Rendering video with {len(sub_clips) - 1} yellow Telugu subtitle overlays...", flush=True)
-final_video = CompositeVideoClip(sub_clips).set_audio(final_audio)
-final_video.write_videofile("youtube_ready_video.mp4", fps=24, codec="libx264", audio_codec="aac", logger=None)
-print("4. Video rendered cleanly! Handing off to upload.py...", flush=True)
-
-if not is_short:
-    base_video.save_frame("frame_bg.jpg", t=min(2.0, target_duration / 2.0))
-    thumb_bg = Image.open("frame_bg.jpg").convert("RGB").resize((1280, 720))
-    thumb_bg = ImageEnhance.Contrast(thumb_bg).enhance(1.3)
-    thumb_bg = ImageEnhance.Color(thumb_bg).enhance(1.25)
-
-    grad = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
-    g_draw = ImageDraw.Draw(grad)
-    for x in range(1280):
-        alpha = int(max(35, 225 - (x / 1280.0) * 190))
-        g_draw.line([(x, 0), (x, 720)], fill=(10, 6, 8, alpha))
-
