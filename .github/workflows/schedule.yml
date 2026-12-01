@@ -1,9 +1,24 @@
 name: Telugu Motivation Auto Publisher
 on:
   schedule:
-    - cron: '0 */8 * * *'
-    - cron: '30 */8 * * *'
+    # 1 DAILY PRIME-TIME LONG VIDEO (6:30 PM IST)
+    - cron: '0 13 * * *'   # 6:30 PM IST (Peak AP/Telangana Evening)
+    # 5 DAILY VIRAL TELUGU SHORTS
+    - cron: '0 2 * * *'    # 7:30 AM IST (Morning Wake-Up & Gym)
+    - cron: '0 5 * * *'    # 10:30 AM IST (Mid-Morning Break)
+    - cron: '0 8 * * *'    # 1:30 PM IST (Afternoon Lunch Scroll)
+    - cron: '0 11 * * *'   # 4:30 PM IST (Evening Tea & Commute)
+    - cron: '30 15 * * *'  # 9:00 PM IST (Night Reflection Peak)
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Test mode (short or long)'
+        required: true
+        default: 'short'
+        type: choice
+        options:
+          - short
+          - long
 
 jobs:
   build-and-upload:
@@ -16,18 +31,20 @@ jobs:
       - name: Install Telugu fonts
         run: sudo apt-get update && sudo apt-get install -y fonts-noto-core
       - name: Install dependencies
-        run: pip install google-genai edge-tts requests google-api-python-client google-auth-oauthlib pillow scipy moviepy==1.0.3
+        run: pip install google-genai edge-tts gTTS requests google-api-python-client google-auth-oauthlib pillow scipy moviepy==1.0.3
       - name: Run Telugu YouTube Bot
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
-          VIDEO_MODE: ${{ github.event.schedule == '30 */8 * * *' && 'short' || 'long' }}
-        run: python bot.py
+          VIDEO_MODE: ${{ github.event.inputs.mode || (github.event.schedule == '0 13 * * *' && 'long' || 'short') }}
+        run: |
+          python bot.py
+          python upload.py
       - name: Save Topic History
         run: |
           git config user.name "YT Bot"
-          git config user.email "bot@://github.com"
+          git config user.email "bot@users.noreply.github.com"
           git add history.txt
           git commit -m "Update Telugu topic history" || exit 0
           git pull --rebase
