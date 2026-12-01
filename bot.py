@@ -1,29 +1,17 @@
-import os, re, glob, time, json, random, textwrap, asyncio, requests, edge_tts
+import os, glob, time, json, random, asyncio, requests, edge_tts
 from gtts import gTTS
 import numpy as np
 from scipy.io.wavfile import write as write_wav
-from PIL import Image, ImageDraw, ImageFont, ImageEnhance
-Image.ANTIALIAS = Image.LANCZOS
-
 from google import genai
-from moviepy.editor import (
-    VideoFileClip, AudioFileClip, ImageClip,
-    CompositeVideoClip, CompositeAudioClip, concatenate_videoclips, afx
-)
+from moviepy.editor import AudioFileClip, afx
 
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 PIXABAY_API_KEY = os.environ["PIXABAY_API_KEY"]
 MODE = os.environ.get("VIDEO_MODE", "short")
 
 is_short = (MODE == "short")
-W, H = (720, 1280) if is_short else (1280, 720)
 word_target = "125 words (strictly 45 to 52 seconds)" if is_short else "750 words (around 5 minutes)"
 extra_tag = " #Shorts" if is_short else ""
-
-telugu_fonts = glob.glob("/usr/share/fonts/**/NotoSansTelugu*.ttf", recursive=True)
-FONT_PATH = next(iter(telugu_fonts)) if telugu_fonts else "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-print("Using Telugu font:", FONT_PATH, flush=True)
-
 past_topics = open("history.txt", encoding="utf-8").read() if os.path.exists("history.txt") else ""
 
 client = genai.Client(api_key=GEMINI_API_KEY)
@@ -43,8 +31,7 @@ for m in client.models.list():
     if "gemini" in m.name and "flash" in m.name and "image" not in m.name and "audio" not in m.name:
         try:
             raw = client.models.generate_content(model=m.name, contents=prompt).text
-            clean_json = raw.strip().removeprefix("```json").removesuffix("```").strip()
-            pkg = json.loads(clean_json)
+            pkg = json.loads(raw.strip().removeprefix("```json").removesuffix("```").strip())
             break
         except Exception:
             continue
@@ -53,7 +40,7 @@ if not pkg:
     raise RuntimeError("Gemini busy; will retry next scheduled run.")
 
 final_title = (pkg.get("title", "Telugu Motivation") + extra_tag)[:95]
-meta_out = dict(title=final_title, description=pkg.get("description", ""), tags=pkg.get("tags", []), mode=MODE)
+meta_out = dict(title=final_title, description=pkg.get("description", ""), tags=pkg.get("tags", []), mode=MODE, script=pkg.get("script", ""), thumb_text=pkg.get("thumb_text", "నీ జీవితం మారుతుంది"))
 json.dump(meta_out, open("video_meta.json", "w", encoding="utf-8"))
 
 async def try_edge_tts(script_text, voice_name):
@@ -73,21 +60,19 @@ for v_name in ["te-IN-MohanNeural", "te-IN-ShrutiNeural"]:
                 print(f"1. Generated Telugu voiceover with {v_name}", flush=True)
                 audio_ok = True
                 break
-        except Exception as e:
-            print(f"{v_name} attempt {attempt + 1} note:", e, flush=True)
+        except Exception:
             time.sleep(3)
     if audio_ok:
         break
 
 if not audio_ok:
-    print("1. Using gTTS Telugu backup voice engine...", flush=True)
     gTTS(text=script_text, lang="te").save("voice.mp3")
 
 voice_audio = AudioFileClip("voice.mp3")
 target_duration = min(voice_audio.duration, 56.0) if is_short else voice_audio.duration
-voice_audio = voice_audio.subclip(0, target_duration)
+voice_audio.close()
 
-def generate_cinematic_bgm(mood, duration_sec, filename="auto_bgm.wav"):
+def generate_cinematic_bgm(mood, duration_sec, filename="bgm_ready.wav"):
     sr = 22050
     t = np.linspace(0, duration_sec, int(sr * duration_sec), endpoint=False)
     chords_map = {
@@ -115,21 +100,15 @@ def generate_cinematic_bgm(mood, duration_sec, filename="auto_bgm.wav"):
             arp[n_mask] += 0.65 * np.exp(-nt * 3.8) * (np.sin(2 * np.pi * note_freq * nt) + 0.3 * np.sin(4 * np.pi * note_freq * nt))
         wave[mask] = (pad * pad_env) + sub_bass + arp
     peak = np.max(np.abs(wave)) or 1.0
-    wave = (wave / peak) * 0.24
-    write_wav(filename, sr, np.int16(wave * 32767))
+    write_wav(filename, sr, np.int16((wave / peak) * 0.24 * 32767))
 
 custom_tracks = glob.glob("music/*.mp3") + glob.glob("music/*.wav")
 if custom_tracks:
-    chosen_bgm = random.choice(custom_tracks)
-    print("Using custom motivational BGM track:", chosen_bgm, flush=True)
-    bgm_clip = afx.audio_loop(AudioFileClip(chosen_bgm), duration=target_duration).volumex(0.24)
+    afx.audio_loop(AudioFileClip(random.choice(custom_tracks)), duration=target_duration).volumex(0.24).write_audiofile("bgm_ready.wav", logger=None)
 else:
     generate_cinematic_bgm(pkg.get("mood", "epic"), target_duration)
-    bgm_clip = AudioFileClip("auto_bgm.wav")
 
-final_audio = CompositeAudioClip([voice_audio.volumex(1.15), bgm_clip])
-
-clips, total_vid_time, clip_count = [], 0.0, 0
+total_vid_time, clip_count = 0.0, 0
 vid_api = "/".join(["https:/", "pixabay.com", "api", "videos"]) + "/"
 keywords = pkg.get("keywords", []) + ["lion dark", "sunrise mountain", "running athlete", "storm ocean", "eagle flying"]
 cut_limit = 4.5 if is_short else 8.0
@@ -149,54 +128,8 @@ for kw in keywords:
             v_file = f"clip_{clip_count}.mp4"
             with open(v_file, "wb") as f:
                 f.write(requests.get(v_url, timeout=20).content)
-            rc = VideoFileClip(v_file).without_audio()
-            rc = rc.subclip(0, min(rc.duration, cut_limit))
-            if is_short:
-                rc = rc.resize(height=H).crop(x_center=rc.w / 2, width=W, height=H)
-            else:
-                rc = rc.resize((W, H))
-            clips.append(rc)
-            total_vid_time += rc.duration
+            total_vid_time += min(float(v.get("duration", 5.0)), cut_limit)
             clip_count += 1
     except Exception:
         continue
-
-print(f"2. Loaded {clip_count} HD motion clips ({total_vid_time:.1f}s total)", flush=True)
-base_video = concatenate_videoclips(clips, method="compose").subclip(0, target_duration)
-
-def fmt_srt(sec):
-    h, m, s = int(sec // 3600), int((sec % 3600) // 60), int(sec % 60)
-    ms = int((sec - int(sec)) * 1000)
-    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
-
-raw_phrases = [p.strip() for p in re.split(r'(?<=[.!?।,])\s+', script_text) if p.strip()]
-phrases = []
-for p in raw_phrases:
-    words_p = p.split()
-    for i in range(0, len(words_p), 5):
-        phrases.append(" ".join(words_p[i:i+5]))
-
-total_chars = max(sum(len(p) for p in phrases), 1)
-sub_clips = [base_video]
-font_sub = ImageFont.truetype(FONT_PATH, 38 if is_short else 42)
-y_sub = 900 if is_short else 555
-box_h = 160 if is_short else 140
-
-cur_s = 0.0
-with open("captions.srt", "w", encoding="utf-8") as srt_out:
-    for idx, phrase in enumerate(phrases, 1):
-        dur = target_duration * (len(phrase) / total_chars)
-        end_s = min(cur_s + dur, target_duration)
-        if end_s - cur_s < 0.25:
-            continue
-        srt_out.write(f"{idx}\n{fmt_srt(cur_s)} --> {fmt_srt(end_s)}\n{phrase}\n\n")
-
-        wrapped = "\n".join(textwrap.wrap(phrase, width=22 if is_short else 38)[:2])
-        cap_img = Image.new("RGBA", (W, box_h), (0, 0, 0, 215))
-        d = ImageDraw.Draw(cap_img)
-        d.multiline_text((W // 2, box_h // 2), wrapped, fill=(255, 230, 50, 255), font=font_sub, anchor="mm", align="center", stroke_width=2, stroke_fill=(0, 0, 0, 255))
-        cap_path = f"sub_{idx}.png"
-        cap_img.save(cap_path)
-        sub_clips.append(ImageClip(cap_path).set_start(cur_s).set_duration(end_s - cur_s).set_position(("center", y_sub)))
-        cur_s = end_s
-
+print(f"2. Downloaded {clip_count} HD motion clips!", flush=True)
