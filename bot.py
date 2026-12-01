@@ -52,6 +52,11 @@ for m in client.models.list():
 if not pkg:
     raise RuntimeError("Gemini busy; will retry next scheduled run.")
 
+# Save video_meta.json immediately so upload.py always finds it
+final_title = (pkg.get("title", "Telugu Motivation") + extra_tag)[:95]
+meta_out = dict(title=final_title, description=pkg.get("description", ""), tags=pkg.get("tags", []), mode=MODE)
+json.dump(meta_out, open("video_meta.json", "w", encoding="utf-8"))
+
 async def try_edge_tts(script_text, voice_name):
     communicate = edge_tts.Communicate(script_text, voice_name, rate="-4%")
     with open("voice.mp3", "wb") as f:
@@ -203,10 +208,3 @@ if not is_short:
         alpha = int(max(35, 225 - (x / 1280.0) * 190))
         g_draw.line([(x, 0), (x, 720)], fill=(10, 6, 8, alpha))
 
-    comp = Image.alpha_composite(thumb_bg.convert("RGBA"), grad).convert("RGB")
-    draw = ImageDraw.Draw(comp)
-    draw.rectangle((0, 0, 22, 720), fill=(220, 38, 38))
-
-    font_thumb = ImageFont.truetype(FONT_PATH, 88)
-    words = pkg.get("thumb_text", "నీ జీవితం మారుతుంది").strip().split()
-    lines = [" ".join(words[i:i+2]) for i in range(0, len(words), 2)][:3]
