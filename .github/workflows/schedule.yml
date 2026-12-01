@@ -40,6 +40,7 @@ jobs:
           VIDEO_MODE: ${{ github.event.inputs.mode || (github.event.schedule == '0 13 * * *' && 'long' || 'short') }}
         run: |
           python bot.py
+          python render.py
           python upload.py
       - name: Save Topic History
         run: |
