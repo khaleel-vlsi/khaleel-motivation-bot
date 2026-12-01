@@ -87,7 +87,6 @@ voice_audio = AudioFileClip("voice.mp3")
 target_duration = min(voice_audio.duration, 56.0) if is_short else voice_audio.duration
 voice_audio = voice_audio.subclip(0, target_duration)
 
-# Rich Cinematic Piano + Sub-Bass + String Pad Generator (24% Audible Mix)
 def generate_cinematic_bgm(mood, duration_sec, filename="auto_bgm.wav"):
     sr = 22050
     t = np.linspace(0, duration_sec, int(sr * duration_sec), endpoint=False)
@@ -103,11 +102,9 @@ def generate_cinematic_bgm(mood, duration_sec, filename="auto_bgm.wav"):
         mask = (t >= start) & (t < start + bar_len)
         local_t = t[mask] - start
         chord = prog[i % len(prog)]
-        # Warm string pad + deep sub-bass octave
         pad_env = np.sin(np.pi * np.minimum(local_t / bar_len, 1.0)) ** 0.55
         pad = sum(np.sin(2 * np.pi * f * local_t) + 0.35 * np.sin(2 * np.pi * (f * 2) * local_t) for f in chord) / len(chord)
         sub_bass = 0.85 * np.sin(2 * np.pi * (chord * 0.5) * local_t) * np.exp(-local_t * 0.8)
-        # Emotional piano arpeggio notes every 0.5s
         arp = np.zeros_like(local_t)
         for step_idx in range(8):
             note_start = step_idx * 0.5
@@ -120,7 +117,6 @@ def generate_cinematic_bgm(mood, duration_sec, filename="auto_bgm.wav"):
     wave = (wave / peak) * 0.24
     write_wav(filename, sr, np.int16(wave * 32767))
 
-# Use custom MP3s from music/ folder if uploaded, otherwise use rich 24% cinematic piano+bass synthesizer
 custom_tracks = glob.glob("music/*.mp3") + glob.glob("music/*.wav")
 if custom_tracks:
     chosen_bgm = random.choice(custom_tracks)
@@ -197,9 +193,6 @@ with open("captions.srt", "w", encoding="utf-8") as srt_out:
         wrapped = "\n".join(textwrap.wrap(phrase, width=22 if is_short else 38)[:2])
         cap_img = Image.new("RGBA", (W, box_h), (0, 0, 0, 215))
         d = ImageDraw.Draw(cap_img)
-        d.multiline_text(
-            (W // 2, box_h // 2),
-            wrapped,
-            fill=(255, 230, 50, 255),
-            font=font_sub,
-            anchor="mm",
+        d.multiline_text((W // 2, box_h // 2), wrapped, fill=(255, 230, 50, 255), font=font_sub, anchor="mm", align="center", stroke_width=2, stroke_fill=(0, 0, 0, 255))
+        cap_path = f"sub_{idx}.png"
+        cap_img.save(cap_path)
