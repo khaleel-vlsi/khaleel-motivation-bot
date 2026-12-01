@@ -141,7 +141,6 @@ for kw in keywords:
 print(f"2. Loaded {clip_count} HD motion clips ({total_vid_time:.1f}s total)", flush=True)
 base_video = concatenate_videoclips(clips, method="compose").subclip(0, target_duration)
 
-# Guaranteed Bold Yellow Telugu On-Screen Subtitles on Every Frame
 def fmt_srt(sec):
     h, m, s = int(sec // 3600), int((sec % 3600) // 60), int(sec % 60)
     ms = int((sec - int(sec)) * 1000)
