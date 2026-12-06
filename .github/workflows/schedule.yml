@@ -1,17 +1,13 @@
 name: Khaleel The Motivation Auto Publisher & Growth Engine
 on:
   schedule:
-    # 1 DAILY LONG VIDEO (6:30 PM IST)
     - cron: '0 13 * * *'
-    # 5 DAILY SHORTS (Peak IST Slots)
-    - cron: '30 2 * * *'   # 8:00 AM IST
-    - cron: '0 6 * * *'    # 11:30 AM IST
-    - cron: '30 9 * * *'   # 3:00 PM IST
-    - cron: '0 15 * * *'   # 8:30 PM IST
-    - cron: '30 16 * * *'  # 10:00 PM IST
-    # PHASE 2C: WEEKLY EXPERIMENTAL DOCUMENTARY (Sunday 11:00 AM IST)
+    - cron: '30 2 * * *'
+    - cron: '0 6 * * *'
+    - cron: '30 9 * * *'
+    - cron: '0 15 * * *'
+    - cron: '30 16 * * *'
     - cron: '30 5 * * 0'
-    # PHASE 2B + 2D: WEEKLY YOUTUBE ANALYTICS & GROWTH REPORT (Monday 8:00 AM IST)
     - cron: '30 2 * * 1'
   workflow_dispatch:
     inputs:
@@ -44,8 +40,22 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
-          VIDEO_MODE: ${{ github.event.inputs.mode || (github.event.schedule == '30 2 * * 1' && 'analytics' || (github.event.schedule == '30 5 * * 0' && 'documentary' || (github.event.schedule == '0 13 * * *' && 'long' || 'short'))) }}
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+          CRON_SCHEDULE: ${{ github.event.schedule }}
         run: |
+          if [ "$INPUT_MODE" != "" ]; then
+            VIDEO_MODE="$INPUT_MODE"
+          elif [ "$CRON_SCHEDULE" = "30 2 * * 1" ]; then
+            VIDEO_MODE="analytics"
+          elif [ "$CRON_SCHEDULE" = "30 5 * * 0" ]; then
+            VIDEO_MODE="documentary"
+          elif [ "$CRON_SCHEDULE" = "0 13 * * *" ]; then
+            VIDEO_MODE="long"
+          else
+            VIDEO_MODE="short"
+          fi
+          export VIDEO_MODE
+          echo "Running mode: $VIDEO_MODE"
           if [ "$VIDEO_MODE" = "analytics" ]; then
             python analytics.py
           else
@@ -53,15 +63,15 @@ jobs:
             python render.py
             python upload.py
           fi
-                - name: Save History & Analytics Database
+      - name: Save History & Analytics Database
         run: |
           git config user.name "YT Growth Bot"
           git config user.email "bot@https://github.com"
           for f in history.txt video_registry.jsonl analytics_history.db growth_recommendations.json WEEKLY_GROWTH_REPORT.md; do
-            [ -f "$f" ] && git add "$f"
+            if [ -f "$f" ]; then
+              git add "$f"
+            fi
           done
           git commit -m "Update Khaleel The Motivation history & analytics" || exit 0
           git pull --rebase
           git push
-
-    
