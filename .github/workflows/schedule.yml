@@ -57,7 +57,7 @@ jobs:
           export VIDEO_MODE
           echo "Running mode: $VIDEO_MODE"
           if [ "$VIDEO_MODE" = "analytics" ]; then
-            python -c "import analytics; analytics.main()"
+            python analytics.py
           else
             python bot.py
             python render.py
