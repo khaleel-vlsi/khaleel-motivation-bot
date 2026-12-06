@@ -73,7 +73,7 @@ jobs:
         run: |
           git config user.name "YT Growth Bot"
           git config user.email "yt-growth-bot@https://github.com"
-          for f in history.txt video_registry.jsonl analytics_history.db growth_recommendations.json competitor_outliers.json WEEKLY_GROWTH_REPORT.md RETENTION_DIAGNOSIS.md; do
+          for f in history.txt video_registry.jsonl script_archive.jsonl originality_audit.jsonl analytics_history.db growth_recommendations.json competitor_outliers.json WEEKLY_GROWTH_REPORT.md RETENTION_DIAGNOSIS.md; do
             if [ -f "$f" ]; then
               echo "Staging $f"
               git add "$f"
