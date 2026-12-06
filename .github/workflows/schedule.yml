@@ -8,19 +8,19 @@ on:
     - cron: '15 14 * * *'   # Runs 7:45 PM IST -> Schedules Short for 8:30 PM IST
     - cron: '45 15 * * *'   # Runs 9:15 PM IST -> Schedules Short for 10:00 PM IST
     - cron: '45 4 * * 0'    # Runs Sun 10:15 AM IST -> Schedules Documentary for Sun 11:00 AM IST
-    - cron: '30 2 * * 1'    # Runs Mon 8:00 AM IST -> Weekly Analytics & Growth Report
+    - cron: '30 2 * * 1'    # Runs Mon 8:00 AM IST -> Weekly Analytics, Competitor Radar & Growth Report
   workflow_dispatch:
     inputs:
       mode:
         description: 'Run mode (short, long, documentary, or analytics)'
         required: true
-        default: 'short'
+        default: 'analytics'
         type: choice
         options:
+          - analytics
           - short
           - long
           - documentary
-          - analytics
 
 permissions:
   contents: write
@@ -61,6 +61,7 @@ jobs:
           if [ "$VIDEO_MODE" = "analytics" ]; then
             python analytics.py
             python report.py
+            python competitor_radar.py
           else
             python bot.py
             python media.py
@@ -71,12 +72,12 @@ jobs:
         run: |
           git config user.name "YT Growth Bot"
           git config user.email "yt-growth-bot@https://github.com"
-          for f in history.txt video_registry.jsonl analytics_history.db growth_recommendations.json WEEKLY_GROWTH_REPORT.md; do
+          for f in history.txt video_registry.jsonl analytics_history.db growth_recommendations.json competitor_outliers.json WEEKLY_GROWTH_REPORT.md; do
             if [ -f "$f" ]; then
               echo "Staging $f"
               git add "$f"
             fi
           done
-          git commit -m "Update Khaleel The Motivation history & analytics" || echo "Nothing new to commit"
+          git commit -m "Update Khaleel The Motivation history, analytics & competitor radar" || echo "Nothing new to commit"
           git pull --rebase
           git push
