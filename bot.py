@@ -102,22 +102,31 @@ json.dump(meta_out, open("video_meta.json", "w", encoding="utf-8"), ensure_ascii
 
 async def try_tts(txt, v):
     comm = edge_tts.Communicate(txt, v, rate="+2%")
+    timings = []
     with open("voice.mp3", "wb") as f:
         async for ch in comm.stream():
-            if ch.get("type") == "audio":
+            ctype = ch.get("type")
+            if ctype == "audio":
                 f.write(ch.get("data"))
+            elif ctype == "WordBoundary":
+                start_s = ch.get("offset", 0) / 10_000_000.0
+                dur_s = ch.get("duration", 0) / 10_000_000.0
+                timings.append({"word": ch.get("text", ""), "start": round(start_s, 3), "end": round(start_s + dur_s, 3)})
+    json.dump(timings, open("word_timings.json", "w", encoding="utf-8"), ensure_ascii=False)
+    return len(timings)
 
 script_text = pkg.get("script", "")
 ok = False
 for v_name in ["te-IN-MohanNeural", "te-IN-ShrutiNeural"]:
     for _ in range(2):
         try:
-            asyncio.run(try_tts(script_text, v_name))
+            w_cnt = asyncio.run(try_tts(script_text, v_name))
             if os.path.exists("voice.mp3") and os.path.getsize("voice.mp3") > 10000:
-                print(f"1. Generated Telugu voiceover ({experiment_bucket}) with {v_name}", flush=True)
+                print(f"1. Generated Telugu voiceover ({experiment_bucket}, {w_cnt} exact word timestamps) with {v_name}", flush=True)
                 ok = True; break
         except Exception:
             time.sleep(2)
     if ok: break
 if not ok:
     gTTS(text=script_text, lang="te").save("voice.mp3")
+    json.dump([], open("word_timings.json", "w"))
