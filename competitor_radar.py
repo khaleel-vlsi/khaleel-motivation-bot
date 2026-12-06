@@ -1,4 +1,4 @@
-import os, json, re
+import os, json
 from datetime import datetime, timedelta, timezone
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
@@ -12,7 +12,6 @@ youtube = build("youtube", "v3", credentials=creds)
 my_ch = youtube.channels().list(part="id", mine=True).execute()
 my_ch_id = my_ch["items"][0]["id"] if my_ch.get("items") else ""
 
-# High-velocity Telugu & Indian motivational search queries
 queries = [
     "telugu motivational stories life changing",
     "telugu mindset discipline success story",
@@ -78,17 +77,20 @@ blueprints = []
 gemini_key = os.environ.get("GEMINI_API_KEY", "")
 if gemini_key and top_outliers:
     client = genai.Client(api_key=gemini_key)
+    flash_models = [m.name for m in client.models.list() if "gemini" in m.name and "flash" in m.name and "image" not in m.name and "audio" not in m.name]
     summary_text = "\n".join(f"- [{o['format'].upper()} | {o['outlier_multiplier']}x outlier | {o['views']:,} views] {o['title']}" for o in top_outliers[:10])
     prompt = f"""Analyze these top viral Telugu/Indian motivational outlier videos:
 {summary_text}
 
 Extract 6 original, high-converting story angles & hook formulas inspired by why these topics went viral — WITHOUT copying any creator's script.
 Return ONLY valid JSON: list of 6 objects, each with "format" ("short" or "long"), "emotional_trigger", "hook_formula", and "original_story_angle"."""
-    try:
-        raw = client.models.generate_content(model="gemini-2.5-flash", contents=prompt).text
-        blueprints = json.loads(raw.strip().removeprefix("```json").removesuffix("```").strip())
-    except Exception as e:
-        print("Blueprint extraction note:", e, flush=True)
+    for model_name in flash_models:
+        try:
+            raw = client.models.generate_content(model=model_name, contents=prompt).text
+            blueprints = json.loads(raw.strip().removeprefix("```json").removesuffix("```").strip())
+            break
+        except Exception as e:
+            print("Blueprint model retry:", model_name, e, flush=True)
 
 out_payload = {
     "updated_at": datetime.now(timezone.utc).isoformat(),
