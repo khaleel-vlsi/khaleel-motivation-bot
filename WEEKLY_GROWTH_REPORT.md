@@ -1,10 +1,10 @@
 # KHALEEL THE MOTIVATION — WEEKLY GROWTH & ANALYTICS REPORT
-*Generated: 2026-12-06 21:25 UTC | Tracked Videos: 109*
+*Generated: 2026-12-06 21:36 UTC | Tracked Videos: 109*
 
 ## 1. Channel Snapshot (Tracked Cohort)
 - **Total Tracked Views:** 98,767
 - **Total Subscribers Gained:** +253
-- **Pending Sequel Series (Manual Approval Queue):** 0 sets in `growth_recommendations.json`
+- **Pending Sequel Series (Manual Approval Queue):** 3 sets in `growth_recommendations.json`
 
 ## 2. Storytelling Pillar Performance
 | Storytelling Pillar | Videos | Total Views | Avg Retention % | Subs Gained |
