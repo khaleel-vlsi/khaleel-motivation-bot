@@ -63,12 +63,13 @@ jobs:
             python render.py
             python upload.py
           fi
-      - name: Save History & Analytics Database
+           - name: Save History & Analytics Database
         run: |
           git config user.name "YT Growth Bot"
-          git config user.email "bot@https://github.com"
+          git config user.email "yt-growth-bot@https://github.com"
           for f in history.txt video_registry.jsonl analytics_history.db growth_recommendations.json WEEKLY_GROWTH_REPORT.md; do
             if [ -f "$f" ]; then
+              echo "Staging $f"
               git add "$f"
             fi
           done
