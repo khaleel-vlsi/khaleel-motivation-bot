@@ -1,7 +1,7 @@
 import os, time, json, random, sqlite3, asyncio, edge_tts
 from gtts import gTTS
 from google import genai
-from hook_engine import generate_and_select_best_hook
+from hook_engine import generate_and_select_best_hook, get_active_models
 from originality_check import check_and_log_script
 
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
@@ -20,7 +20,6 @@ if os.path.exists("analytics_history.db"):
         weak_rows = c.execute("SELECT v.title, s.avg_view_percentage FROM videos v JOIN snapshots s ON v.video_id = s.video_id WHERE s.id IN (SELECT MAX(id) FROM snapshots GROUP BY video_id) AND v.format = ? AND s.views >= 50 ORDER BY s.avg_view_percentage ASC LIMIT 3", (fmt_q,)).fetchall()
         avoid_hooks = "\n".join(f"- {r[0]} (Retention: {r[1]}%)" for r in weak_rows)
         if MODE == "short":
-            # Phase 5 Statistical Guardrail: Require >= 8 age-matched videos per bucket before shifting traffic
             b_row = c.execute("SELECT v.experiment_bucket, AVG(s.avg_view_percentage) as ar FROM videos v JOIN snapshots s ON v.video_id = s.video_id WHERE s.id IN (SELECT MAX(id) FROM snapshots GROUP BY video_id) AND v.format = 'short' AND v.experiment_bucket LIKE 'short_%' GROUP BY v.experiment_bucket HAVING COUNT(*) >= 8 ORDER BY ar DESC LIMIT 1").fetchone()
             if b_row:
                 best_bucket = b_row[0]
@@ -76,6 +75,7 @@ pillars = [
 ]
 pillar_name, chosen_pillar = pillars[len(past_lines) % len(pillars)]
 client = genai.Client(api_key=GEMINI_API_KEY)
+active_models = get_active_models(client)
 
 best_hook_obj = generate_and_select_best_hook(client, pillar_name, competitor_angles or chosen_pillar, winning_hooks, avoid_hooks, MODE)
 hook_directive = f"\nMANDATORY OPENING HOOK (Must open the script and deliver its exact promise): '{best_hook_obj['hook_telugu']}' (Promise: {best_hook_obj['core_promise']})\n" if best_hook_obj else ""
@@ -90,17 +90,16 @@ MANDATORY PILLAR: {chosen_pillar}
 RULES: Never invent fake facts, fake dialogues, or fake personal thoughts about real people. Zero generic AI quotes. Use a 7-BEAT EMOTIONAL PROGRESSION in natural spoken Telugu (0-3s opening hook, relatable 2 AM struggle, verified real story, deeper insight, practical lesson, earned emotional climax, memorable ending). Length: {word_target}. Short 5-to-7 word sentences separated by periods. NO headings, NO brackets, NO emojis in "script".
 Return ONLY valid JSON with keys: "subject_name" (exact Wikipedia/Wikimedia name of real person featured or ""), "fact_check_notes" (1-sentence verified source summary), "pinned_question_telugu" (1 engaging Telugu discussion question for comments), "title_options" (list of 3 titles under 55 chars, no #Shorts), "thumbnail_concepts" (list of 3 visual+text concepts), "top_badge" (2-3 ALL-CAPS words), "thumb_text" (3 ALL-CAPS words), "description" (Telugu+English description with hashtags), "tags" (list of 12 SEO tags), "video_keywords" (list of 14 cinematic 2-word Pixabay queries), "script" (spoken Telugu script)."""
 
-    for m in client.models.list():
-        if "gemini" in m.name and "flash" in m.name and "image" not in m.name and "audio" not in m.name:
-            try:
-                raw = client.models.generate_content(model=m.name, contents=prompt).text
-                cand_pkg = json.loads(raw.strip().removeprefix("```json").removesuffix("```").strip())
-                ok_orig, _ = check_and_log_script(cand_pkg.get("title_options", [""])[0], cand_pkg.get("subject_name", ""), cand_pkg.get("script", ""), MODE)
-                if ok_orig or attempt == 2:
-                    pkg = cand_pkg
-                    break
-            except Exception:
-                continue
+    for model_name in active_models:
+        try:
+            raw = client.models.generate_content(model=model_name, contents=prompt).text
+            cand_pkg = json.loads(raw.strip().removeprefix("```json").removesuffix("```").strip())
+            ok_orig, _ = check_and_log_script(cand_pkg.get("title_options", [""])[0], cand_pkg.get("subject_name", ""), cand_pkg.get("script", ""), MODE)
+            if ok_orig or attempt == 2:
+                pkg = cand_pkg
+                break
+        except Exception:
+            continue
     if pkg:
         break
 
@@ -140,3 +139,4 @@ for v_name in ["te-IN-MohanNeural", "te-IN-ShrutiNeural"]:
     if ok: break
 if not ok:
     gTTS(text=script_text, lang="te").save("voice.mp3")
+    json.dump([], open("word_timings.json", "w"))
