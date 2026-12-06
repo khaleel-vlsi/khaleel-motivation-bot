@@ -1,15 +1,15 @@
 # KHALEEL THE MOTIVATION — WEEKLY GROWTH & ANALYTICS REPORT
-*Generated: 2026-12-06 21:40 UTC | Tracked Videos: 109*
+*Generated: 2026-12-06 21:44 UTC | Tracked Videos: 109*
 
 ## 1. Channel Snapshot (Tracked Cohort)
-- **Total Tracked Views:** 98,971
+- **Total Tracked Views:** 98,767
 - **Total Subscribers Gained:** +253
 - **Pending Sequel Series (Manual Approval Queue):** 3 sets in `growth_recommendations.json`
 
 ## 2. Storytelling Pillar Performance
 | Storytelling Pillar | Videos | Total Views | Avg Retention % | Subs Gained |
 | :--- | :---: | :---: | :---: | :---: |
-| Existing Channel Catalog | 100 | 98,971 | 80.8% | +253 |
+| Existing Channel Catalog | 100 | 98,767 | 82.1% | +253 |
 | Dark-to-Light Resilience | 2 | 0 | 0.0% | +0 |
 | Real-Life Comeback Biographies | 2 | 0 | 0.0% | +0 |
 | Psychology of Mental Toughness | 2 | 0 | 0.0% | +0 |
@@ -18,7 +18,7 @@
 ## 3. Format & Duration Experiment Results
 | Experiment Bucket | Videos | Total Views | Avg Retention % | Subs Gained |
 | :--- | :---: | :---: | :---: | :---: |
-| `channel_catalog` | 100 | 98,971 | 80.8% | +253 |
+| `channel_catalog` | 100 | 98,767 | 82.1% | +253 |
 | `short_50_58s` | 2 | 0 | 0.0% | +0 |
 | `short_25_30s` | 2 | 0 | 0.0% | +0 |
 | `short_35_40s` | 2 | 0 | 0.0% | +0 |
@@ -40,8 +40,8 @@
 - **నీ మౌనమే నీ గెలుపు | Your Silence is Your Power** (`jSFkcQWx8_c`) — 3 views | 2.0 watch mins | 15.7% retention | +0 subs
 
 ## 6. Videos Needing Improvement (Low Retention / Conversion Cohort)
+- **True Words In Real Life Telugu Whatsapp Status** (`7rHQn4jPzSU`) — 146 views | 136.58% retention
+- **True Words In Real Life Telugu Whatsapp Status** (`4GvErkq2FdM`) — 427 views | 123.08% retention
 - **True Words In Real Life Telugu Whatsapp Status** (`ehNYC2gqFIk`) — 186 views | 127.8% retention
 - **True Words In Real Life Telugu Whatsapp Status** (`w9g9Nwlpveg`) — 295 views | 115.84% retention
 - **True Words In Real Life Telugu Whatsapp Status** (`BoFikgXdTjY`) — 493 views | 104.39% retention
-- **True Words In Real Life Telugu Whatsapp Status** (`iyUgrJ_g6YY`) — 188 views | 114.44% retention
-- **💔 నమ్మక ద్రోహం చేసావే part 1| Telugu Breakup Song | Heart Touching Love Failure Song 2025 💔** (`0ucgtUZH7Hk`) — 545 views | 57.55% retention

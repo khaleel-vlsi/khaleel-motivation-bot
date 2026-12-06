@@ -1,65 +1,35 @@
 {
-  "updated_at": "2026-12-06T21:40:11.691926+00:00",
+  "updated_at": "2026-12-06T21:44:26.945566+00:00",
   "outliers": [
     {
-      "video_id": "RqF_nF5gIvI",
-      "title": "Jeevitha satyalu | Manchi matalu | inspiring quotes| motivational quotes | life changing quotes",
-      "channel": "AKSHARA GYANAM (అక్షర జ్ఞానం)",
-      "format": "short",
-      "views": 1862542,
-      "subs": 23000,
-      "outlier_multiplier": 80.98,
-      "engagement_rate": 0.39
+      "video_id": "6dyoAZ3ilGk",
+      "title": "ఆడవాళ్ల జీవితం మారాలంటే ఈ జపనీస్ రహస్యం తెలుసుకోండి! | ఇకిగాయ్ కథ | Motivational Telugu Story",
+      "channel": "Subhavi Life",
+      "format": "long",
+      "views": 207206,
+      "subs": 2780,
+      "outlier_multiplier": 74.53,
+      "engagement_rate": 0.81
     },
     {
-      "video_id": "v1VRqJcWU0s",
-      "title": "Jeevitha satyalu | Manchi matalu | inspiring quotes| motivational quotes | life changing quotes",
-      "channel": "AKSHARA GYANAM (అక్షర జ్ఞానం)",
-      "format": "short",
-      "views": 1566091,
-      "subs": 23000,
-      "outlier_multiplier": 68.09,
-      "engagement_rate": 0.15
-    },
-    {
-      "video_id": "dxw-PtTAFSU",
-      "title": "Jeevitha satyalu | Manchi matalu | inspiring quotes| motivational quotes | life changing quotes",
-      "channel": "AKSHARA GYANAM (అక్షర జ్ఞానం)",
-      "format": "short",
-      "views": 1507118,
-      "subs": 23000,
-      "outlier_multiplier": 65.53,
-      "engagement_rate": 0.18
-    },
-    {
-      "video_id": "epdf6O8qa0o",
-      "title": "Jeevitha satyalu | Manchi matalu | inspiring quotes| motivational quotes | life changing quotes",
-      "channel": "AKSHARA GYANAM (అక్షర జ్ఞానం)",
-      "format": "short",
-      "views": 971576,
-      "subs": 23000,
-      "outlier_multiplier": 42.24,
-      "engagement_rate": 0.11
+      "video_id": "_ztFUNTEYA4",
+      "title": "పెళ్లయిన మరుసటి రోజే విడాకులు కావాలన్నా భర్త.. భార్య చేసిన త్యాగం తెలిసాక.. | Heart Touching Story",
+      "channel": "AN Story World Telugu",
+      "format": "long",
+      "views": 62746,
+      "subs": 1370,
+      "outlier_multiplier": 45.8,
+      "engagement_rate": 0.41
     },
     {
       "video_id": "TVImMTOnPv4",
       "title": "ఆ రోజులు చాలా బాగుంటాయి 🥹❤️ #shorts #success #study #motivation #studentlife #viral",
       "channel": "Golden Lyrics",
       "format": "short",
-      "views": 151345,
+      "views": 151347,
       "subs": 4090,
       "outlier_multiplier": 37.0,
       "engagement_rate": 4.36
-    },
-    {
-      "video_id": "eJ9dfAz7nuc",
-      "title": "Jeevitha satyalu | Manchi matalu | inspiring quotes| motivational quotes | life changing quotes",
-      "channel": "AKSHARA GYANAM (అక్షర జ్ఞానం)",
-      "format": "short",
-      "views": 750044,
-      "subs": 23000,
-      "outlier_multiplier": 32.61,
-      "engagement_rate": 0.12
     },
     {
       "video_id": "ytpLtdr-WDE",
@@ -72,6 +42,16 @@
       "engagement_rate": 3.23
     },
     {
+      "video_id": "L0uahN1F9-M",
+      "title": "\"ఎదుటివారిని మీ మాటలతోనే కట్టిపడేయడం ఎలా? | How to Improve Communication Skills in Telugu\"😱",
+      "channel": "@LIFE LESSONS999",
+      "format": "long",
+      "views": 163944,
+      "subs": 5740,
+      "outlier_multiplier": 28.56,
+      "engagement_rate": 0.0
+    },
+    {
       "video_id": "dcngb1iD0yw",
       "title": "తండ్రి డబ్బుతో షో చేయకు 💯 | Middle Class Motivation Telugu #shorts",
       "channel": "mallireddy",
@@ -82,54 +62,24 @@
       "engagement_rate": 2.39
     },
     {
-      "video_id": "_MLOCR4YClA",
-      "title": "Jeevitha satyalu | Manchi matalu | inspiring quotes| motivational quotes | life changing quotes",
-      "channel": "AKSHARA GYANAM (అక్షర జ్ఞానం)",
-      "format": "short",
-      "views": 400113,
-      "subs": 23000,
-      "outlier_multiplier": 17.4,
-      "engagement_rate": 0.25
-    },
-    {
-      "video_id": "jyg8hNHBTtw",
-      "title": "Jeevitha satyalu | Manchi matalu | inspiring quotes| motivational quotes | life changing quotes",
-      "channel": "AKSHARA GYANAM (అక్షర జ్ఞానం)",
-      "format": "short",
-      "views": 393716,
-      "subs": 23000,
-      "outlier_multiplier": 17.12,
-      "engagement_rate": 0.3
-    },
-    {
       "video_id": "BZZLRYm-vdY",
       "title": "30 ఏళ్లు వచ్చాయి… ఇంకా ఏం సాధించలేదు? | జీవితాన్ని మార్చే మాటలు | Telugu Motivation #trivikram ",
       "channel": "Prakash Redddy",
       "format": "long",
-      "views": 316433,
+      "views": 316444,
       "subs": 20100,
       "outlier_multiplier": 15.74,
       "engagement_rate": 0.91
     },
     {
-      "video_id": "1MRpxacmax8",
-      "title": "Jeevitha satyalu | Manchi matalu | inspiring quotes| motivational quotes | life changing quotes",
-      "channel": "AKSHARA GYANAM (అక్షర జ్ఞానం)",
-      "format": "short",
-      "views": 360642,
-      "subs": 23000,
-      "outlier_multiplier": 15.68,
-      "engagement_rate": 0.34
-    },
-    {
-      "video_id": "i-kv4pp4hKI",
-      "title": "Jeevitha satyalu | Manchi matalu | inspiring quotes| motivational quotes | life changing quotes",
-      "channel": "AKSHARA GYANAM (అక్షర జ్ఞానం)",
-      "format": "short",
-      "views": 334299,
-      "subs": 23000,
-      "outlier_multiplier": 14.53,
-      "engagement_rate": 0.23
+      "video_id": "o8qbHLfu0zo",
+      "title": "మీ జీవితాన్నే మార్చే అద్భుతమైన పాటలు ❤️ ఒక్కసారైనా తప్పకుండా వినండి | Life Changing Songs 2026",
+      "channel": "మన Folk Sounds",
+      "format": "long",
+      "views": 218682,
+      "subs": 16300,
+      "outlier_multiplier": 13.42,
+      "engagement_rate": 1.07
     },
     {
       "video_id": "qekoP-BC7o0",
@@ -142,52 +92,102 @@
       "engagement_rate": 4.22
     },
     {
-      "video_id": "wU4Jur-_wys",
-      "title": "👍Jeevitha satyalu | Manchi matalu | inspiring quotes motivational quotes | life changing quotes 💯",
-      "channel": "Care yourself ",
+      "video_id": "GAoUuYRQbEU",
+      "title": "😢 చనిపోవాలనుకున్న అమ్మాయి చివరికి ఏం చేసిందో తెలుసా? | #shorts #inspiration #motivation #viral #yt",
+      "channel": "JMedia Trends ",
       "format": "short",
-      "views": 767828,
-      "subs": 69000,
-      "outlier_multiplier": 11.13,
-      "engagement_rate": 0.17
+      "views": 3281613,
+      "subs": 336000,
+      "outlier_multiplier": 9.77,
+      "engagement_rate": 1.48
+    },
+    {
+      "video_id": "oDWOGaiKdFQ",
+      "title": "పేదవాడి వేషంలో వచ్చిన కోటీశ్వరుడు! చివరికి అందరి అసలు రంగు బయటపడింది 😱 | Telugu Moral Story",
+      "channel": "Beyond The Story Telugu",
+      "format": "long",
+      "views": 177479,
+      "subs": 20400,
+      "outlier_multiplier": 8.7,
+      "engagement_rate": 0.72
+    },
+    {
+      "video_id": "0lwzxXD3E4U",
+      "title": "Vijay Sethupathi Success Story | From Poverty to Stardom 🔥 #Shorts",
+      "channel": "Tejya Verse",
+      "format": "short",
+      "views": 426753,
+      "subs": 74400,
+      "outlier_multiplier": 5.74,
+      "engagement_rate": 0.0
+    },
+    {
+      "video_id": "Ao2lwIqEapQ",
+      "title": "చివరికి ఏదీ మనతో రాదు! 💔 మనిషి జీవితం ఇదే నిజం | Telugu Life Lessons #shorts",
+      "channel": "◤  丂尺ᐯ ꜱᴩᴀᴄᴇ ◢\n",
+      "format": "short",
+      "views": 407932,
+      "subs": 79400,
+      "outlier_multiplier": 5.14,
+      "engagement_rate": 1.18
+    },
+    {
+      "video_id": "20yUxkJ7Nhc",
+      "title": "🥹 ఒకప్పుడు తిండికి కష్టపడ్డారు..❤️|Village Cooking Team Success Story |#motivation  #viral  #shorts",
+      "channel": "JMedia Trends ",
+      "format": "long",
+      "views": 1503966,
+      "subs": 336000,
+      "outlier_multiplier": 4.48,
+      "engagement_rate": 3.59
+    },
+    {
+      "video_id": "FHUTOEwbMt0",
+      "title": "30 ఏళ్లు వచ్చాయి… ఇంకా ఓడిపోలేదు! 🔥 | Telugu Motivation | Life Reality #shorts #shortsfeed",
+      "channel": "Prakash Redddy",
+      "format": "short",
+      "views": 60442,
+      "subs": 20100,
+      "outlier_multiplier": 3.01,
+      "engagement_rate": 2.05
     }
   ],
   "viral_blueprints": [
     {
-      "format": "short",
-      "emotional_trigger": "Reflective Nostalgia",
-      "hook_formula": "Do you remember the [Time Period] when [Specific Simple Pleasure] was our entire world?",
-      "original_story_angle": "Contrast the complicated, screen-obsessed present of the audience with a 'simpler time' memory to spark comment-section debates about the decline of genuine happiness."
+      "format": "long",
+      "emotional_trigger": "Curiosity & Self-Improvement",
+      "hook_formula": "ఆడవాళ్ల జీవితం మారాలంటే ఈ [విదేశీ] రహస్యం తెలుసుకోండి! | [అరుదైన] కథ",
+      "original_story_angle": "ఓ సాధారణ గృహిణి పురాతన నార్డిక్ జీవన విధానాన్ని (సెస్) అనుసరించి తన కుటుంబాన్ని ఎలా ఆర్థికంగా నిలబెట్టిందో తెలిపే స్ఫూర్తిదాయకమైన కథ."
+    },
+    {
+      "format": "long",
+      "emotional_trigger": "Shock & Empathy",
+      "hook_formula": "[ఊహించని సంఘటన] మరుసటి రోజే [తీవ్రమైన నిర్ణయం].. నిజం తెలిసాక.. | భావోద్వేగ కథ",
+      "original_story_angle": "పెళ్ళైన గంటల వ్యవధిలోనే భార్య తీసుకున్న విచిత్ర నిర్ణయం వెనుక ఉన్న గొప్ప త్యాగాన్ని భర్త ఆలస్యంగా గ్రహించి కన్నీరు పెట్టుకున్న వైనం."
     },
     {
       "format": "short",
-      "emotional_trigger": "Stoic Realization",
-      "hook_formula": "If you are struggling today, remind yourself: [Hard Truth about Life].",
-      "original_story_angle": "Focus on the 'Jeevitha Satyalu' (Life Truths) archetype by stripping away external success markers and highlighting a painful but liberating truth about personal growth."
+      "emotional_trigger": "Nostalgia & Melancholy",
+      "hook_formula": "ఆ రోజులు చాలా బాగుంటాయి 🥹❤️ #[కీవర్డ్] #[కీవర్డ్]",
+      "original_story_angle": "సమయం లేదంటూ పరుగులు పెట్టే ప్రస్తుత జీవితంలో, చిన్ననాటి మధుర జ్ఞాపకాలను మరియు ఆనాటి నిశ్శబ్ద ప్రశాంతతను గుర్తుచేసే క్షణాలు."
+    },
+    {
+      "format": "long",
+      "emotional_trigger": "Anxiety & Validation",
+      "hook_formula": "[నిర్దిష్ట వయసు] వచ్చాయి… ఇంకా ఏం సాధించలేదు? | జీవితాన్ని మార్చే మాటలు",
+      "original_story_angle": "సమాజం నిర్ణయించిన గడువులోపు లక్ష్యాలు చేరలేదని కుంగిపోతున్న యువతకు, ఆలస్యంగా వికసించే విజయాల ప్రాముఖ్యతను వివరించే విశ్లేషణ."
     },
     {
       "format": "short",
-      "emotional_trigger": "Self-Worth/Resentment",
-      "hook_formula": "Stop [Action] using [Resource that isn't yours]—the world doesn't respect borrowed glory.",
-      "original_story_angle": "A sharp, 'middle-class' reality check addressing the culture of superficiality/show-off behavior, emphasizing that true respect is built only through self-made assets."
+      "emotional_trigger": "Guilt & Real-talk",
+      "hook_formula": "[బాధ్యతారహితమైన పని] చేయకు 💯 | [వర్గం] మోటివేషన్ తెలుగు",
+      "original_story_angle": "కష్టపడే తల్లిదండ్రుల చెమటోడ్చిన డబ్బును ఇతరుల ముందు గొప్పల కోసం వృథా చేస్తున్న యువతకు ఎదురయ్యే కఠినమైన వాస్తవ పరిస్థితులు."
     },
     {
       "format": "short",
-      "emotional_trigger": "Status Anxiety",
-      "hook_formula": "The difference between being poor and being broke is [Mental Shift].",
-      "original_story_angle": "Challenge the audience's perception of wealth by framing it as a psychological framework rather than a bank balance, focusing on the 'Rich Mindset' niche."
-    },
-    {
-      "format": "short",
-      "emotional_trigger": "Anticipatory Regret",
-      "hook_formula": "When you are 80 years old, you won't regret [Doing X], you will regret [Not doing Y].",
-      "original_story_angle": "Use the 'perspective from the end of life' angle to motivate students or young professionals to prioritize action over fear in the present moment."
-    },
-    {
-      "format": "short",
-      "emotional_trigger": "Identity Conflict",
-      "hook_formula": "You are losing your potential because you are still [Behavioral Habit] to impress people who [Conditional Statement].",
-      "original_story_angle": "A 'tough love' approach aimed at the audience's social conditioning, urging them to disconnect from external validation to achieve genuine internal success."
+      "emotional_trigger": "Despair & Resilience",
+      "hook_formula": "😢 [అత్యంత విషాదకర ప్రశ్న] చివరికి ఏం చేసిందో తెలుసా? | #[కీవర్డ్]",
+      "original_story_angle": "అన్ని దారులు మూసుకుపోయాయనుకున్న ఒక సాధారణ యువతి, ఒకే ఒక్క చిన్న ఆశతో మృత్యువును జయించి తనకంటూ ఒక సామ్రాజ్యాన్ని ఎలా సృష్టించుకుంది."
     }
   ]
 }
