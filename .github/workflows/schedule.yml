@@ -58,6 +58,7 @@ jobs:
           echo "Running mode: $VIDEO_MODE"
           if [ "$VIDEO_MODE" = "analytics" ]; then
             python analytics.py
+            python report.py
           else
             python bot.py
             python render.py
