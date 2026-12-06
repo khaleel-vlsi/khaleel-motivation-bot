@@ -11,21 +11,52 @@ is_short = (meta.get("mode", "short") == "short")
 W, H = (720, 1280) if is_short else (1280, 720)
 script_text = meta["script"]
 
-FONT_FALLBACK = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-if not os.path.exists(FONT_FALLBACK):
-    FONT_FALLBACK = None
-
-FONT_MAIN = None
-for candidate in [
+FONT_ENG_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+FONT_TEL_PATH = next((p for p in [
     "/usr/share/fonts/truetype/noto/NotoSansTelugu-Bold.ttf",
     "/usr/share/fonts/truetype/noto/NotoSansTelugu-Regular.ttf",
     "/usr/share/fonts/opentype/noto/NotoSansTelugu-Bold.ttf"
-]:
-    if os.path.exists(candidate):
-        FONT_MAIN = candidate
-        break
-if not FONT_MAIN:
-    FONT_MAIN = FONT_FALLBACK
+] if os.path.exists(p)), FONT_ENG_PATH)
+
+def is_telugu_char(ch):
+    return "\u0c00" <= ch <= "\u0c7f"
+
+def split_script_runs(text):
+    if not text:
+        return []
+    runs = []
+    cur_tel = is_telugu_char(text[0])
+    buf = text[0]
+    for ch in text[1:]:
+        tel = is_telugu_char(ch)
+        if tel == cur_tel or ch.isspace():
+            buf += ch
+        else:
+            runs.append((buf, cur_tel))
+            buf = ch
+            cur_tel = tel
+    runs.append((buf, cur_tel))
+    return runs
+
+def draw_mixed_multiline(draw, center_xy, text, size, fill, anchor="mm", align="center", stroke_width=3, stroke_fill=(0, 0, 0, 255)):
+    f_eng = ImageFont.truetype(FONT_ENG_PATH, size) if os.path.exists(FONT_ENG_PATH) else ImageFont.load_default(size=size)
+    f_tel = ImageFont.truetype(FONT_TEL_PATH, size) if os.path.exists(FONT_TEL_PATH) else f_eng
+    lines = text.split("\n")
+    line_h = int(size * 1.28)
+    total_h = line_h * len(lines)
+    cx, cy = center_xy
+    start_y = cy - total_h / 2.0 + line_h / 2.0 if anchor.endswith("m") else cy
+
+    for idx_l, line in enumerate(lines):
+        runs = split_script_runs(line)
+        widths = [draw.textlength(seg, font=(f_tel if is_t else f_eng)) for seg, is_t in runs]
+        line_w = sum(widths)
+        x = (cx - line_w / 2.0) if anchor.startswith("m") else cx
+        y = start_y + idx_l * line_h
+        for (seg, is_t), w in zip(runs, widths):
+            fnt = f_tel if is_t else f_eng
+            draw.text((x, y), seg, fill=fill, font=fnt, anchor="lm", stroke_width=stroke_width, stroke_fill=stroke_fill)
+            x += w
 
 voice_audio = AudioFileClip("voice.mp3")
 target_duration = min(voice_audio.duration, meta.get("max_clip_sec", 50.0)) if is_short else voice_audio.duration
@@ -59,12 +90,10 @@ sub_clips = [base_video]
 if is_short:
     top_banner = Image.new("RGBA", (W, 95), (180, 95, 10, 235))
     bd = ImageDraw.Draw(top_banner)
-    font_top = ImageFont.truetype(FONT_MAIN, 38) if FONT_MAIN else ImageFont.load_default(size=38)
-    bd.text((W // 2, 47), meta.get("top_badge", "MINDSET SHIFT").upper(), fill=(255, 255, 255, 255), font=font_top, anchor="mm")
+    draw_mixed_multiline(bd, (W // 2, 47), meta.get("top_badge", "MINDSET SHIFT").upper(), size=38, fill=(255, 255, 255, 255), anchor="mm", stroke_width=2)
     top_banner.save("top_banner.png")
     sub_clips.append(ImageClip("top_banner.png").set_start(0).set_duration(target_duration).set_position(("center", 80)))
 
-font_sub = ImageFont.truetype(FONT_MAIN, 44) if FONT_MAIN else ImageFont.load_default(size=44)
 y_sub, box_h, cur_s = (860, 155, 0.0) if is_short else (550, 145, 0.0)
 
 with open("captions.srt", "w", encoding="utf-8") as srt_out:
@@ -77,13 +106,13 @@ with open("captions.srt", "w", encoding="utf-8") as srt_out:
         wrapped = "\n".join(textwrap.wrap(phrase, width=22 if is_short else 42)[:2])
         cap_img = Image.new("RGBA", (W, box_h), (0, 0, 0, 200))
         d = ImageDraw.Draw(cap_img)
-        d.multiline_text((W // 2, box_h // 2), wrapped, fill=(255, 235, 55, 255), font=font_sub, anchor="mm", align="center", stroke_width=3, stroke_fill=(0, 0, 0, 255))
+        draw_mixed_multiline(d, (W // 2, box_h // 2), wrapped, size=44, fill=(255, 235, 55, 255), anchor="mm", stroke_width=3)
         cap_path = f"sub_{idx}.png"
         cap_img.save(cap_path)
         sub_clips.append(ImageClip(cap_path).set_start(cur_s).set_duration(end_s - cur_s).set_position(("center", y_sub)))
         cur_s = end_s
 
-print(f"3. Rendering video with {len(sub_clips) - 1} Telugu & English overlays...", flush=True)
+print(f"3. Rendering video with {len(sub_clips) - 1} mixed Telugu+English overlays...", flush=True)
 final_video = CompositeVideoClip(sub_clips).set_audio(final_audio)
 final_video.write_videofile("youtube_ready_video.mp4", fps=24, codec="libx264", audio_codec="aac", logger=None)
 print("4. Video rendered cleanly! Handing off to upload.py...", flush=True)
@@ -98,10 +127,9 @@ if not is_short:
     comp = Image.alpha_composite(thumb_bg.convert("RGBA"), grad).convert("RGB")
     draw = ImageDraw.Draw(comp)
     draw.rectangle((0, 0, 22, 720), fill=(245, 165, 20))
-    font_thumb = ImageFont.truetype(FONT_MAIN, 84) if FONT_MAIN else ImageFont.load_default(size=84)
     words = meta.get("thumb_text", "RISE AGAIN").upper().split()
     lines = [" ".join(words[i:i+2]) for i in range(0, len(words), 2)][:3]
     colors = [(255, 255, 255), (255, 220, 50), (255, 130, 50)]
     for idx_l, line in enumerate(lines):
-        draw.text((75, 165 + idx_l * 155), line, fill=colors[idx_l % 3], font=font_thumb, anchor="lm", stroke_width=4, stroke_fill=(0, 0, 0))
+        draw_mixed_multiline(draw, (75, 165 + idx_l * 155), line, size=82, fill=colors[idx_l % 3], anchor="lm", stroke_width=4, stroke_fill=(0, 0, 0))
     comp.save("thumbnail.jpg", quality=95)
