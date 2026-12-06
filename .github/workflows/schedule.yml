@@ -1,52 +1,63 @@
-name: Telugu Motivation Auto Publisher
+name: Khaleel The Motivation Auto Publisher & Growth Engine
 on:
   schedule:
-    # 1 DAILY PRIME-TIME LONG VIDEO (6:30 PM IST)
-    - cron: '0 13 * * *'   # 6:30 PM IST (Peak AP/Telangana Evening)
-    # 5 DAILY VIRAL TELUGU SHORTS
-    - cron: '0 2 * * *'    # 7:30 AM IST (Morning Wake-Up & Gym)
-    - cron: '0 5 * * *'    # 10:30 AM IST (Mid-Morning Break)
-    - cron: '0 8 * * *'    # 1:30 PM IST (Afternoon Lunch Scroll)
-    - cron: '0 11 * * *'   # 4:30 PM IST (Evening Tea & Commute)
-    - cron: '30 15 * * *'  # 9:00 PM IST (Night Reflection Peak)
+    # 1 DAILY LONG VIDEO (6:30 PM IST)
+    - cron: '0 13 * * *'
+    # 5 DAILY SHORTS (Peak IST Slots)
+    - cron: '30 2 * * *'   # 8:00 AM IST
+    - cron: '0 6 * * *'    # 11:30 AM IST
+    - cron: '30 9 * * *'   # 3:00 PM IST
+    - cron: '0 15 * * *'   # 8:30 PM IST
+    - cron: '30 16 * * *'  # 10:00 PM IST
+    # PHASE 2C: WEEKLY EXPERIMENTAL DOCUMENTARY (Sunday 11:00 AM IST)
+    - cron: '30 5 * * 0'
+    # PHASE 2B + 2D: WEEKLY YOUTUBE ANALYTICS & GROWTH REPORT (Monday 8:00 AM IST)
+    - cron: '30 2 * * 1'
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Test mode (short or long)'
+        description: 'Run mode (short, long, documentary, or analytics)'
         required: true
-        default: 'short'
+        default: 'analytics'
         type: choice
         options:
+          - analytics
           - short
           - long
+          - documentary
+
+permissions:
+  contents: write
 
 jobs:
-  build-and-upload:
+  run-pipeline:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install Telugu fonts
-        run: sudo apt-get update && sudo apt-get install -y fonts-noto-core
       - name: Install dependencies
         run: pip install google-genai edge-tts gTTS requests google-api-python-client google-auth-oauthlib pillow scipy moviepy==1.0.3
-      - name: Run Telugu YouTube Bot
+      - name: Execute Video or Analytics Pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
-          VIDEO_MODE: ${{ github.event.inputs.mode || (github.event.schedule == '0 13 * * *' && 'long' || 'short') }}
+          VIDEO_MODE: ${{ github.event.inputs.mode || (github.event.schedule == '30 2 * * 1' && 'analytics' || (github.event.schedule == '30 5 * * 0' && 'documentary' || (github.event.schedule == '0 13 * * *' && 'long' || 'short'))) }}
         run: |
-          python bot.py
-          python render.py
-          python upload.py
-      - name: Save Topic History
+          if [ "$VIDEO_MODE" = "analytics" ]; then
+            python analytics.py
+          else
+            python bot.py
+            python render.py
+            python upload.py
+          fi
+      - name: Save History & Analytics Database
         run: |
-          git config user.name "YT Bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add history.txt
-          git commit -m "Update Telugu topic history" || exit 0
+          git config user.name "YT Growth Bot"
+          git config user.email "bot@https://github.com"
+          git add history.txt video_registry.jsonl analytics_history.db growth_recommendations.json WEEKLY_GROWTH_REPORT.md || true
+          git commit -m "Update Khaleel The Motivation history & analytics" || exit 0
           git pull --rebase
           git push
