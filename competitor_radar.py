@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from google import genai
+from hook_engine import get_active_models
 
 print("1. Starting Telugu & Indian Motivational Competitor Outlier Radar...", flush=True)
 
@@ -77,17 +78,17 @@ blueprints = []
 gemini_key = os.environ.get("GEMINI_API_KEY", "")
 if gemini_key and top_outliers:
     client = genai.Client(api_key=gemini_key)
-    flash_models = [m.name for m in client.models.list() if "gemini" in m.name and "flash" in m.name and "image" not in m.name and "audio" not in m.name]
     summary_text = "\n".join(f"- [{o['format'].upper()} | {o['outlier_multiplier']}x outlier | {o['views']:,} views] {o['title']}" for o in top_outliers[:10])
     prompt = f"""Analyze these top viral Telugu/Indian motivational outlier videos:
 {summary_text}
 
 Extract 6 original, high-converting story angles & hook formulas inspired by why these topics went viral — WITHOUT copying any creator's script.
 Return ONLY valid JSON: list of 6 objects, each with "format" ("short" or "long"), "emotional_trigger", "hook_formula", and "original_story_angle"."""
-    for model_name in flash_models:
+    for model_name in get_active_models(client):
         try:
             raw = client.models.generate_content(model=model_name, contents=prompt).text
             blueprints = json.loads(raw.strip().removeprefix("```json").removesuffix("```").strip())
+            print("2B. Extracted viral blueprints using:", model_name, flush=True)
             break
         except Exception as e:
             print("Blueprint model retry:", model_name, e, flush=True)
