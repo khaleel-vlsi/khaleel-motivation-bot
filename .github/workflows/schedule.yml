@@ -1,26 +1,26 @@
 name: Khaleel The Motivation Auto Publisher & Growth Engine
 on:
   schedule:
-    - cron: '0 13 * * *'
-    - cron: '30 2 * * *'
-    - cron: '0 6 * * *'
-    - cron: '30 9 * * *'
-    - cron: '0 15 * * *'
-    - cron: '30 16 * * *'
-    - cron: '30 5 * * 0'
-    - cron: '30 2 * * 1'
+    - cron: '15 12 * * *'   # Runs 5:45 PM IST -> Schedules Daily Long for 6:30 PM IST sharp
+    - cron: '45 1 * * *'    # Runs 7:15 AM IST -> Schedules Short for 8:00 AM IST
+    - cron: '15 5 * * *'    # Runs 10:45 AM IST -> Schedules Short for 11:30 AM IST
+    - cron: '45 8 * * *'    # Runs 2:15 PM IST -> Schedules Short for 3:00 PM IST
+    - cron: '15 14 * * *'   # Runs 7:45 PM IST -> Schedules Short for 8:30 PM IST
+    - cron: '45 15 * * *'   # Runs 9:15 PM IST -> Schedules Short for 10:00 PM IST
+    - cron: '45 4 * * 0'    # Runs Sun 10:15 AM IST -> Schedules Documentary for Sun 11:00 AM IST
+    - cron: '30 2 * * 1'    # Runs Mon 8:00 AM IST -> Weekly Analytics & Growth Report
   workflow_dispatch:
     inputs:
       mode:
         description: 'Run mode (short, long, documentary, or analytics)'
         required: true
-        default: 'analytics'
+        default: 'short'
         type: choice
         options:
-          - analytics
           - short
           - long
           - documentary
+          - analytics
 
 permissions:
   contents: write
@@ -49,9 +49,9 @@ jobs:
             VIDEO_MODE="$INPUT_MODE"
           elif [ "$CRON_SCHEDULE" = "30 2 * * 1" ]; then
             VIDEO_MODE="analytics"
-          elif [ "$CRON_SCHEDULE" = "30 5 * * 0" ]; then
+          elif [ "$CRON_SCHEDULE" = "45 4 * * 0" ]; then
             VIDEO_MODE="documentary"
-          elif [ "$CRON_SCHEDULE" = "0 13 * * *" ]; then
+          elif [ "$CRON_SCHEDULE" = "15 12 * * *" ]; then
             VIDEO_MODE="long"
           else
             VIDEO_MODE="short"
@@ -63,6 +63,7 @@ jobs:
             python report.py
           else
             python bot.py
+            python media.py
             python render.py
             python upload.py
           fi
