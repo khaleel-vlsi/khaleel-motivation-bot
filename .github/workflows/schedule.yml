@@ -53,11 +53,15 @@ jobs:
             python render.py
             python upload.py
           fi
-      - name: Save History & Analytics Database
+                - name: Save History & Analytics Database
         run: |
           git config user.name "YT Growth Bot"
           git config user.email "bot@https://github.com"
-          git add history.txt video_registry.jsonl analytics_history.db growth_recommendations.json WEEKLY_GROWTH_REPORT.md || true
+          for f in history.txt video_registry.jsonl analytics_history.db growth_recommendations.json WEEKLY_GROWTH_REPORT.md; do
+            [ -f "$f" ] && git add "$f"
+          done
           git commit -m "Update Khaleel The Motivation history & analytics" || exit 0
           git pull --rebase
           git push
+
+    
