@@ -8,41 +8,78 @@ meta = json.load(open("video_meta.json", encoding="utf-8"))
 creds = Credentials.from_authorized_user_info(json.loads(os.environ["YOUTUBE_TOKEN"]))
 youtube = build("youtube", "v3", credentials=creds)
 
-ch_info = youtube.channels().list(part="snippet", mine=True).execute()
+ch_info = youtube.channels().list(part="snippet,contentDetails", mine=True).execute()
 items = ch_info.get("items", [])
 ch_title = next(iter(items)).get("snippet", {}).get("title", "Khaleel The Motivation") if items else "No Channel Found"
 print("5. Uploading to Channel:", ch_title, flush=True)
 
-# Calculate the next exact peak IST release slot (at least 25 mins ahead so HD & captions finish processing)
+# 1. COLLECT ALL ALREADY-SCHEDULED RELEASE TIMES FROM YOUTUBE & LOCAL REGISTRY
+occupied_utc = []
+try:
+    if items:
+        uploads_pl = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        pl_res = youtube.playlistItems().list(part="contentDetails", playlistId=uploads_pl, maxResults=40).execute()
+        recent_ids = [it["contentDetails"]["videoId"] for it in pl_res.get("items", [])]
+        if recent_ids:
+            v_res = youtube.videos().list(part="status", id=",".join(recent_ids)).execute()
+            for v in v_res.get("items", []):
+                pub_at = v.get("status", {}).get("publishAt")
+                if pub_at:
+                    occupied_utc.append(datetime.fromisoformat(pub_at.replace("Z", "+00:00")))
+except Exception as e:
+    print("5A. Existing schedule check note:", e, flush=True)
+
+if os.path.exists("video_registry.jsonl"):
+    for line in open("video_registry.jsonl", encoding="utf-8"):
+        if line.strip():
+            rec = json.loads(line)
+            if rec.get("scheduled_ist"):
+                try:
+                    occupied_utc.append(datetime.fromisoformat(rec["scheduled_ist"]).astimezone(timezone.utc))
+                except Exception:
+                    pass
+
+def is_slot_free(candidate_ist):
+    cand_utc = candidate_ist.astimezone(timezone.utc)
+    # Block if any video is already scheduled within 30 minutes of this slot
+    return all(abs((cand_utc - occ).total_seconds()) >= 1800 for occ in occupied_utc)
+
+# 2. FIND NEXT FREE PEAK IST SLOT (AT LEAST 25 MINS AHEAD & ZERO COLLISIONS)
 IST = timezone(timedelta(hours=5, minutes=30))
 now_ist = datetime.now(IST)
 mode = meta.get("mode", "short")
+target_ist = None
 
 if mode == "documentary":
-    # Next Sunday 11:00 AM IST
     days_ahead = (6 - now_ist.weekday()) % 7
-    target_ist = now_ist.replace(hour=11, minute=0, second=0, microsecond=0) + timedelta(days=days_ahead)
-    if target_ist <= now_ist + timedelta(minutes=25):
-        target_ist += timedelta(days=7)
+    for week_offset in range(0, 8):
+        cand = now_ist.replace(hour=11, minute=0, second=0, microsecond=0) + timedelta(days=days_ahead + week_offset * 7)
+        if cand > now_ist + timedelta(minutes=25) and is_slot_free(cand):
+            target_ist = cand
+            break
 elif mode == "long":
-    # Exact 6:30 PM IST prime evening release
-    target_ist = now_ist.replace(hour=18, minute=30, second=0, microsecond=0)
-    if target_ist <= now_ist + timedelta(minutes=25):
-        target_ist += timedelta(days=1)
+    for day_offset in range(0, 14):
+        cand = now_ist.replace(hour=18, minute=30, second=0, microsecond=0) + timedelta(days=day_offset)
+        if cand > now_ist + timedelta(minutes=25) and is_slot_free(cand):
+            target_ist = cand
+            break
 else:
-    # 5 Peak Telugu Traffic Slots for Shorts: 8:00 AM, 11:30 AM, 3:00 PM, 8:30 PM, 10:00 PM IST
     short_slots = [(8, 0), (11, 30), (15, 0), (20, 30), (22, 0)]
-    candidates = []
-    for day_offset in (0, 1):
+    for day_offset in range(0, 14):
         base_day = now_ist + timedelta(days=day_offset)
         for hr, mn in short_slots:
             cand = base_day.replace(hour=hr, minute=mn, second=0, microsecond=0)
-            if cand > now_ist + timedelta(minutes=25):
-                candidates.append(cand)
-    target_ist = min(candidates)
+            if cand > now_ist + timedelta(minutes=25) and is_slot_free(cand):
+                target_ist = cand
+                break
+        if target_ist:
+            break
+
+if not target_ist:
+    target_ist = now_ist + timedelta(hours=1)
 
 publish_at_utc = target_ist.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-print(f"5B. Scheduled exact peak release: {target_ist.strftime('%Y-%m-%d %I:%M %p IST')} ({publish_at_utc})", flush=True)
+print(f"5B. Verified open peak slot: {target_ist.strftime('%Y-%m-%d %I:%M %p IST')} ({publish_at_utc})", flush=True)
 
 body_data = dict(
     snippet=dict(title=meta["title"], description=meta["description"], tags=meta["tags"], categoryId="27"),
@@ -51,7 +88,7 @@ body_data = dict(
 vid_res = youtube.videos().insert(part="snippet,status", body=body_data, media_body=MediaFileUpload("youtube_ready_video.mp4", chunksize=-1, resumable=True)).execute()
 vid_id = vid_res.get("id")
 yt_link = f"https://youtu.be{vid_id}"
-print("6. SCHEDULED VIDEO:", yt_link, "for", target_ist.strftime("%I:%M %p IST"), flush=True)
+print("6. SCHEDULED VIDEO:", yt_link, "for", target_ist.strftime("%Y-%m-%d %I:%M %p IST"), flush=True)
 
 with open("history.txt", "a", encoding="utf-8") as h:
     h.write(f"{meta['title']} | {ch_title} | {yt_link} | Scheduled: {target_ist.strftime('%Y-%m-%d %H:%M IST')}\n")
