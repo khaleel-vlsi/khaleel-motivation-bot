@@ -1,5 +1,5 @@
 import os, re, glob, json, textwrap
-from PIL import Image, ImageDraw, ImageFont, ImageEnhance
+from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageOps
 Image.ANTIALIAS = Image.LANCZOS
 from moviepy.editor import (
     VideoFileClip, AudioFileClip, ImageClip,
@@ -24,17 +24,14 @@ def is_telugu_char(ch):
 def split_script_runs(text):
     if not text:
         return []
-    runs = []
-    cur_tel = is_telugu_char(text[0])
-    buf = text[0]
+    runs, cur_tel, buf = [], is_telugu_char(text[0]), text[0]
     for ch in text[1:]:
         tel = is_telugu_char(ch)
         if tel == cur_tel or ch.isspace():
             buf += ch
         else:
             runs.append((buf, cur_tel))
-            buf = ch
-            cur_tel = tel
+            buf, cur_tel = ch, tel
     runs.append((buf, cur_tel))
     return runs
 
@@ -43,20 +40,32 @@ def draw_mixed_multiline(draw, center_xy, text, size, fill, anchor="mm", align="
     f_tel = ImageFont.truetype(FONT_TEL_PATH, size) if os.path.exists(FONT_TEL_PATH) else f_eng
     lines = text.split("\n")
     line_h = int(size * 1.28)
-    total_h = line_h * len(lines)
     cx, cy = center_xy
-    start_y = cy - total_h / 2.0 + line_h / 2.0 if anchor.endswith("m") else cy
-
+    start_y = cy - (line_h * len(lines)) / 2.0 + line_h / 2.0 if anchor.endswith("m") else cy
     for idx_l, line in enumerate(lines):
         runs = split_script_runs(line)
         widths = [draw.textlength(seg, font=(f_tel if is_t else f_eng)) for seg, is_t in runs]
-        line_w = sum(widths)
-        x = (cx - line_w / 2.0) if anchor.startswith("m") else cx
+        x = (cx - sum(widths) / 2.0) if anchor.startswith("m") else cx
         y = start_y + idx_l * line_h
         for (seg, is_t), w in zip(runs, widths):
-            fnt = f_tel if is_t else f_eng
-            draw.text((x, y), seg, fill=fill, font=fnt, anchor="lm", stroke_width=stroke_width, stroke_fill=stroke_fill)
+            draw.text((x, y), seg, fill=fill, font=(f_tel if is_t else f_eng), anchor="lm", stroke_width=stroke_width, stroke_fill=stroke_fill)
             x += w
+
+def build_ken_burns_photo_clip(img_path, duration_sec):
+    # Frame portrait cleanly onto dark cinematic backdrop with warm contrast enhancement
+    raw = Image.open(img_path).convert("RGB")
+    bg = ImageOps.fit(raw, (W, H), method=Image.LANCZOS)
+    bg = ImageEnhance.Brightness(bg).enhance(0.25)
+    fg_box = (int(W * 0.86), int(H * 0.56)) if is_short else (int(W * 0.62), int(H * 0.86))
+    fg = ImageOps.contain(raw, fg_box, method=Image.LANCZOS)
+    fg = ImageEnhance.Contrast(fg).enhance(1.18)
+    framed = ImageOps.expand(fg, border=6, fill=(245, 185, 45))
+    bg.paste(framed, ((W - framed.width) // 2, (H - framed.height) // 2))
+    framed_path = img_path.replace(".jpg", "_framed.jpg")
+    bg.save(framed_path, quality=92)
+    clip = ImageClip(framed_path).set_duration(duration_sec)
+    # Smooth 8% Ken Burns slow zoom-in
+    return clip.resize(lambda t: 1.0 + 0.08 * (t / max(duration_sec, 0.1))).set_position("center")
 
 voice_audio = AudioFileClip("voice.mp3")
 target_duration = min(voice_audio.duration, meta.get("max_clip_sec", 50.0)) if is_short else voice_audio.duration
@@ -64,18 +73,33 @@ voice_audio = voice_audio.subclip(0, target_duration)
 final_audio = CompositeAudioClip([voice_audio.volumex(1.18), AudioFileClip("bgm_ready.wav")])
 
 clip_files = sorted(glob.glob("clip_*.mp4"), key=lambda x: int(re.search(r'(\d+)', x).group(1)))
+photo_files = sorted(glob.glob("person_*.jpg"))
+photo_clips = [build_ken_burns_photo_clip(pf, 3.2 if is_short else 4.8) for pf in photo_files]
+
 cut_limit = 2.6 if is_short else 6.5
-clips = []
+video_clips = []
 for vf in clip_files:
     try:
         rc = VideoFileClip(vf).without_audio()
         rc = rc.subclip(0, min(rc.duration, cut_limit))
         rc = rc.resize(height=H).crop(x_center=rc.w / 2, width=W, height=H) if is_short else rc.resize((W, H))
-        clips.append(rc)
+        video_clips.append(rc)
     except Exception:
         continue
 
-base_video = concatenate_videoclips(clips, method="compose").subclip(0, target_duration)
+# Interleave Ken Burns real-person portraits every 2-3 motion clips!
+mixed_clips = []
+p_idx = 0
+for v_idx, vc in enumerate(video_clips):
+    if p_idx < len(photo_clips) and v_idx in (1, 4, 8):
+        mixed_clips.append(photo_clips[p_idx])
+        p_idx += 1
+    mixed_clips.append(vc)
+while p_idx < len(photo_clips):
+    mixed_clips.append(photo_clips[p_idx])
+    p_idx += 1
+
+base_video = concatenate_videoclips(mixed_clips, method="compose").subclip(0, target_duration)
 
 def fmt_srt(sec):
     h, m, s = int(sec // 3600), int((sec % 3600) // 60), int(sec % 60)
@@ -112,14 +136,17 @@ with open("captions.srt", "w", encoding="utf-8") as srt_out:
         sub_clips.append(ImageClip(cap_path).set_start(cur_s).set_duration(end_s - cur_s).set_position(("center", y_sub)))
         cur_s = end_s
 
-print(f"3. Rendering video with {len(sub_clips) - 1} mixed Telugu+English overlays...", flush=True)
+print(f"3. Rendering mixed video ({len(video_clips)} clips + {len(photo_clips)} Ken Burns portraits) with {len(sub_clips) - 1} overlays...", flush=True)
 final_video = CompositeVideoClip(sub_clips).set_audio(final_audio)
 final_video.write_videofile("youtube_ready_video.mp4", fps=24, codec="libx264", audio_codec="aac", logger=None)
-print("4. Video rendered cleanly! Handing off to upload.py...", flush=True)
+print("4. Mixed video rendered cleanly! Handing off to upload.py...", flush=True)
 
 if not is_short:
-    base_video.save_frame("frame_bg.png", t=min(2.0, target_duration / 2.0))
-    thumb_bg = ImageEnhance.Color(ImageEnhance.Contrast(Image.open("frame_bg.png").convert("RGB").resize((1280, 720))).enhance(1.35)).enhance(1.25)
+    # Prefer real portrait for thumbnail background when available!
+    thumb_src = "person_0.jpg" if os.path.exists("person_0.jpg") else "frame_bg.png"
+    if thumb_src == "frame_bg.png":
+        base_video.save_frame("frame_bg.png", t=min(2.0, target_duration / 2.0))
+    thumb_bg = ImageEnhance.Color(ImageEnhance.Contrast(ImageOps.fit(Image.open(thumb_src).convert("RGB"), (1280, 720), method=Image.LANCZOS)).enhance(1.35)).enhance(1.25)
     grad = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
     g_draw = ImageDraw.Draw(grad)
     for x in range(1280):
