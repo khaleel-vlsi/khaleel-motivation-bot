@@ -22,9 +22,20 @@ if os.path.exists("analytics_history.db"):
             if b_row:
                 best_bucket = b_row[0]
         conn.close()
-        print(f"0. Loaded real analytics context (top winners: {len(top_rows)}, winning bucket: {best_bucket})", flush=True)
-    except Exception as e:
-        print("0. Analytics DB note:", e, flush=True)
+    except Exception:
+        pass
+
+competitor_angles = ""
+if os.path.exists("competitor_outliers.json"):
+    try:
+        comp_data = json.load(open("competitor_outliers.json", encoding="utf-8"))
+        bps = [b for b in comp_data.get("viral_blueprints", []) if b.get("format") in (MODE, "short" if MODE == "short" else "long")]
+        if bps:
+            pick_bp = random.choice(bps)
+            competitor_angles = f"\nVIRAL NICHE OUTLIER INSPIRATION (Proven high-demand Telugu/Indian audience trigger — write 100% original verified story): Trigger={pick_bp.get('emotional_trigger')} | Hook Formula={pick_bp.get('hook_formula')} | Angle={pick_bp.get('original_story_angle')}\n"
+            print("0C. Loaded viral competitor outlier blueprint:", pick_bp.get("emotional_trigger"), flush=True)
+    except Exception:
+        pass
 
 approved_sequel = None
 if os.path.exists("growth_recommendations.json"):
@@ -68,7 +79,7 @@ ana_note = (f"\nTOP CHANNEL WINNERS:\n{winning_hooks}\n" if winning_hooks else "
 client = genai.Client(api_key=GEMINI_API_KEY)
 prompt = f"""You are the lead Telugu motivational storyteller for 'Khaleel The Motivation'.
 MANDATORY PILLAR: {chosen_pillar}
-{seq_note}{ana_note}Never repeat: {past_topics}
+{seq_note}{competitor_angles}{ana_note}Never repeat: {past_topics}
 RULES: Never invent fake facts about real people. Zero generic AI quotes. Use a 7-BEAT EMOTIONAL PROGRESSION in natural spoken Telugu (0-3s raw hook, relatable 2 AM struggle, verified real story, psychological insight, practical lesson, emotional climax, memorable ending). Length: {word_target}. Short 6-9 word sentences. NO headings, NO brackets, NO emojis in "script".
 Return ONLY valid JSON with keys: "title_options" (list of 3 titles under 55 chars, no #Shorts), "thumbnail_concepts" (list of 3 visual+text concepts), "top_badge" (2-3 ALL-CAPS words), "thumb_text" (3 ALL-CAPS words), "description" (Telugu+English description with hashtags), "tags" (list of 12 SEO tags), "video_keywords" (list of 14 cinematic 2-word Pixabay queries), "script" (spoken Telugu script)."""
 
