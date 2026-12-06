@@ -2,7 +2,7 @@ import os, re, glob, json, textwrap
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageOps
 Image.ANTIALIAS = Image.LANCZOS
 from moviepy.editor import (
-    VideoFileClip, AudioFileClip, ImageClip,
+    VideoFileClip, AudioFileClip, ImageClip, ColorClip,
     CompositeVideoClip, CompositeAudioClip, concatenate_videoclips
 )
 
@@ -52,23 +52,19 @@ def draw_mixed_multiline(draw, center_xy, text, size, fill, anchor="mm", align="
             x += w
 
 def build_ken_burns_photo_clip(img_path, duration_sec):
-    # Frame portrait cleanly onto dark cinematic backdrop with warm contrast enhancement
     raw = Image.open(img_path).convert("RGB")
-    bg = ImageOps.fit(raw, (W, H), method=Image.LANCZOS)
-    bg = ImageEnhance.Brightness(bg).enhance(0.25)
+    bg = ImageEnhance.Brightness(ImageOps.fit(raw, (W, H), method=Image.LANCZOS)).enhance(0.25)
     fg_box = (int(W * 0.86), int(H * 0.56)) if is_short else (int(W * 0.62), int(H * 0.86))
-    fg = ImageOps.contain(raw, fg_box, method=Image.LANCZOS)
-    fg = ImageEnhance.Contrast(fg).enhance(1.18)
+    fg = ImageEnhance.Contrast(ImageOps.contain(raw, fg_box, method=Image.LANCZOS)).enhance(1.18)
     framed = ImageOps.expand(fg, border=6, fill=(245, 185, 45))
     bg.paste(framed, ((W - framed.width) // 2, (H - framed.height) // 2))
     framed_path = img_path.replace(".jpg", "_framed.jpg")
     bg.save(framed_path, quality=92)
     clip = ImageClip(framed_path).set_duration(duration_sec)
-    # Smooth 8% Ken Burns slow zoom-in
     return clip.resize(lambda t: 1.0 + 0.08 * (t / max(duration_sec, 0.1))).set_position("center")
 
 voice_audio = AudioFileClip("voice.mp3")
-target_duration = min(voice_audio.duration, meta.get("max_clip_sec", 50.0)) if is_short else voice_audio.duration
+target_duration = min(va.duration if (va := voice_audio) else 50.0, meta.get("max_clip_sec", 50.0)) if is_short else voice_audio.duration
 voice_audio = voice_audio.subclip(0, target_duration)
 final_audio = CompositeAudioClip([voice_audio.volumex(1.18), AudioFileClip("bgm_ready.wav")])
 
@@ -80,69 +76,94 @@ cut_limit = 2.6 if is_short else 6.5
 video_clips = []
 for vf in clip_files:
     try:
-        rc = VideoFileClip(vf).without_audio()
-        rc = rc.subclip(0, min(rc.duration, cut_limit))
+        rc = VideoFileClip(vf).without_audio().subclip(0, min(VideoFileClip(vf).duration, cut_limit))
         rc = rc.resize(height=H).crop(x_center=rc.w / 2, width=W, height=H) if is_short else rc.resize((W, H))
         video_clips.append(rc)
     except Exception:
         continue
 
-# Interleave Ken Burns real-person portraits every 2-3 motion clips!
 mixed_clips = []
 p_idx = 0
 for v_idx, vc in enumerate(video_clips):
     if p_idx < len(photo_clips) and v_idx in (1, 4, 8):
-        mixed_clips.append(photo_clips[p_idx])
-        p_idx += 1
+        mixed_clips.append(photo_clips[p_idx]); p_idx += 1
     mixed_clips.append(vc)
 while p_idx < len(photo_clips):
-    mixed_clips.append(photo_clips[p_idx])
-    p_idx += 1
+    mixed_clips.append(photo_clips[p_idx]); p_idx += 1
 
 base_video = concatenate_videoclips(mixed_clips, method="compose").subclip(0, target_duration)
+
+# Cinematic dark edge vignette + subtle brand watermark for cohesive documentary look
+vig = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+vd = ImageDraw.Draw(vig)
+for step in range(90):
+    alpha = int(150 * ((1.0 - step / 90.0) ** 2))
+    vd.rectangle((step, step, W - step, H - step), outline=(0, 0, 0, alpha))
+draw_mixed_multiline(vd, (W // 2, 42 if is_short else 34), "KHALEEL THE MOTIVATION", size=22, fill=(245, 200, 70, 210), anchor="mm", stroke_width=2)
+vig.save("vignette.png")
 
 def fmt_srt(sec):
     h, m, s = int(sec // 3600), int((sec % 3600) // 60), int(sec % 60)
     ms = int((sec - int(sec)) * 1000)
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
-raw_phrases = [p.strip() for p in re.split(r'(?<=[.!?,;])\s+', script_text) if p.strip()]
-phrases = [" ".join(p.split()[i:i+5]) for p in raw_phrases for i in range(0, len(p.split()), 5)]
-total_chars = max(sum(len(p) for p in phrases), 1)
+# Build exact millisecond-synced caption chunks from edge_tts WordBoundary timestamps!
+word_timings = json.load(open("word_timings.json", encoding="utf-8")) if os.path.exists("word_timings.json") else []
+timed_chunks = []
+if word_timings:
+    group_size = 4 if is_short else 5
+    for i in range(0, len(word_timings), group_size):
+        grp = word_timings[i:i+group_size]
+        s_t = grp[0]["start"]
+        e_t = word_timings[i + group_size]["start"] if (i + group_size) < len(word_timings) else (grp[-1]["end"] + 0.35)
+        e_t = min(e_t, target_duration)
+        if s_t < target_duration and (e_t - s_t) >= 0.18:
+            timed_chunks.append((s_t, e_t, " ".join(w["word"] for w in grp)))
+else:
+    raw_phrases = [p.strip() for p in re.split(r'(?<=[.!?,;])\s+', script_text) if p.strip()]
+    phrases = [" ".join(p.split()[i:i+5]) for p in raw_phrases for i in range(0, len(p.split()), 5)]
+    total_chars = max(sum(len(p) for p in phrases), 1)
+    cur_s = 0.0
+    for phrase in phrases:
+        end_s = min(cur_s + target_duration * (len(phrase) / total_chars), target_duration)
+        if end_s - cur_s >= 0.25:
+            timed_chunks.append((cur_s, end_s, phrase))
+        cur_s = end_s
 
-sub_clips = [base_video]
+sub_clips = [
+    base_video,
+    ImageClip("vignette.png").set_start(0).set_duration(target_duration)
+]
 if is_short:
-    top_banner = Image.new("RGBA", (W, 95), (180, 95, 10, 235))
+    top_banner = Image.new("RGBA", (W, 92), (180, 95, 10, 235))
     bd = ImageDraw.Draw(top_banner)
-    draw_mixed_multiline(bd, (W // 2, 47), meta.get("top_badge", "MINDSET SHIFT").upper(), size=38, fill=(255, 255, 255, 255), anchor="mm", stroke_width=2)
+    draw_mixed_multiline(bd, (W // 2, 46), meta.get("top_badge", "MINDSET SHIFT").upper(), size=36, fill=(255, 255, 255, 255), anchor="mm", stroke_width=2)
     top_banner.save("top_banner.png")
-    sub_clips.append(ImageClip("top_banner.png").set_start(0).set_duration(target_duration).set_position(("center", 80)))
+    sub_clips.append(ImageClip("top_banner.png").set_start(0).set_duration(target_duration).set_position(("center", 82)))
 
-y_sub, box_h, cur_s = (860, 155, 0.0) if is_short else (550, 145, 0.0)
-
+y_sub, box_h = (860, 155) if is_short else (550, 145)
 with open("captions.srt", "w", encoding="utf-8") as srt_out:
-    for idx, phrase in enumerate(phrases, 1):
-        dur = target_duration * (len(phrase) / total_chars)
-        end_s = min(cur_s + dur, target_duration)
-        if end_s - cur_s < 0.25:
-            continue
-        srt_out.write(f"{idx}\n{fmt_srt(cur_s)} --> {fmt_srt(end_s)}\n{phrase}\n\n")
+    for idx, (s_t, e_t, phrase) in enumerate(timed_chunks, 1):
+        srt_out.write(f"{idx}\n{fmt_srt(s_t)} --> {fmt_srt(e_t)}\n{phrase}\n\n")
         wrapped = "\n".join(textwrap.wrap(phrase, width=22 if is_short else 42)[:2])
-        cap_img = Image.new("RGBA", (W, box_h), (0, 0, 0, 200))
+        cap_img = Image.new("RGBA", (W, box_h), (0, 0, 0, 205))
         d = ImageDraw.Draw(cap_img)
         draw_mixed_multiline(d, (W // 2, box_h // 2), wrapped, size=44, fill=(255, 235, 55, 255), anchor="mm", stroke_width=3)
         cap_path = f"sub_{idx}.png"
         cap_img.save(cap_path)
-        sub_clips.append(ImageClip(cap_path).set_start(cur_s).set_duration(end_s - cur_s).set_position(("center", y_sub)))
-        cur_s = end_s
+        sub_clips.append(ImageClip(cap_path).set_start(s_t).set_duration(e_t - s_t).set_position(("center", y_sub)))
 
-print(f"3. Rendering mixed video ({len(video_clips)} clips + {len(photo_clips)} Ken Burns portraits) with {len(sub_clips) - 1} overlays...", flush=True)
+# Gold retention progress bar along bottom edge
+prog_bar = ColorClip(size=(W, 10), color=(245, 185, 45)).set_duration(target_duration)
+prog_bar = prog_bar.resize(lambda t: (max(2, int(W * (t / max(target_duration, 0.1)))), 10)).set_position((0, H - 10))
+sub_clips.append(prog_bar)
+
+print(f"3. Rendering pro mixed video with {len(timed_chunks)} exact word-synced subtitles...", flush=True)
 final_video = CompositeVideoClip(sub_clips).set_audio(final_audio)
 final_video.write_videofile("youtube_ready_video.mp4", fps=24, codec="libx264", audio_codec="aac", logger=None)
-print("4. Mixed video rendered cleanly! Handing off to upload.py...", flush=True)
+print("4. Pro video rendered cleanly! Handing off to upload.py...", flush=True)
 
 if not is_short:
-    # Prefer real portrait for thumbnail background when available!
     thumb_src = "person_0.jpg" if os.path.exists("person_0.jpg") else "frame_bg.png"
     if thumb_src == "frame_bg.png":
         base_video.save_frame("frame_bg.png", t=min(2.0, target_duration / 2.0))
