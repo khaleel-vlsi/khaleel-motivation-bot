@@ -36,16 +36,19 @@ winners = [x for x in classified if x["tier"] == "OUTPERFORMER"][:3]
 gemini_key = os.environ.get("GEMINI_API_KEY", "")
 if gemini_key and winners:
     client = genai.Client(api_key=gemini_key)
+    flash_models = [m.name for m in client.models.list() if "gemini" in m.name and "flash" in m.name and "image" not in m.name and "audio" not in m.name]
     for w in winners:
         if w["video_id"] in already_queued:
             continue
         prompt = f"You are a YouTube growth strategist & Telugu motivational researcher for 'Khaleel The Motivation'. Outperforming video ({w['format']}): Title={w['title']}, Pillar={w['pillar']}, Views={w['views']}, Retention={w['avg_view_percentage']}%, Subs={w['subs_gained']}. Design 5 distinct, factually verified sequel concepts without repeating the same biography. Return ONLY valid JSON with keys 'evidence_summary' and 'sequels' (list of 5 objects with 'sequel_topic', 'relevance_reason', 'story_outline', 'title_options', 'thumbnail_concepts')."
-        try:
-            raw = client.models.generate_content(model="gemini-2.5-flash", contents=prompt).text
-            parsed = json.loads(raw.strip().removeprefix("```json").removesuffix("```").strip())
-            existing_recs["pending_approval"].append({"generated_at": now_utc.isoformat(), "status": "AWAITING_MANUAL_APPROVAL", "parent_video_id": w["video_id"], "parent_title": w["title"], "pillar": w["pillar"], "format": w["format"], "metrics": {"views": w["views"], "retention_pct": w["avg_view_percentage"], "subs_gained": w["subs_gained"], "watch_time_min": w["watch_time_min"]}, "evidence_summary": parsed.get("evidence_summary", ""), "sequels": parsed.get("sequels", [])})
-        except Exception as e:
-            print("Sequel note:", e, flush=True)
+        for model_name in flash_models:
+            try:
+                raw = client.models.generate_content(model=model_name, contents=prompt).text
+                parsed = json.loads(raw.strip().removeprefix("```json").removesuffix("```").strip())
+                existing_recs["pending_approval"].append({"generated_at": now_utc.isoformat(), "status": "AWAITING_MANUAL_APPROVAL", "parent_video_id": w["video_id"], "parent_title": w["title"], "pillar": w["pillar"], "format": w["format"], "metrics": {"views": w["views"], "retention_pct": w["avg_view_percentage"], "subs_gained": w["subs_gained"], "watch_time_min": w["watch_time_min"]}, "evidence_summary": parsed.get("evidence_summary", ""), "sequels": parsed.get("sequels", [])})
+                break
+            except Exception as e:
+                print("Sequel model retry:", model_name, e, flush=True)
 
 json.dump(existing_recs, open(RECS_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
