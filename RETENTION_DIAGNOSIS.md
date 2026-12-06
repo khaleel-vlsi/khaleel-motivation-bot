@@ -1,5 +1,5 @@
 # KHALEEL THE MOTIVATION — RETENTION & BOTTLENECK DIAGNOSIS
-*Generated: 2026-12-06 21:36 UTC | Total Tracked Videos: 109*
+*Generated: 2026-12-06 21:40 UTC | Total Tracked Videos: 109*
 
 ## 1. Returning Viewers & Traffic Sources (Last 28 Days)
 - **New vs Returning Viewers:** Not supported for this report window (400)
@@ -9,7 +9,7 @@
 ### Format: `short` (103 Tracked Videos)
 - **Age Window `24h` (16 videos):** Avg Views = 0 | Avg Retention = 0.0% | Total Subs Gained = +0
 - **Age Window `7d` (14 videos):** Avg Views = 164 | Avg Retention = 50.4% | Total Subs Gained = +3
-- **Age Window `lifetime` (73 videos):** Avg Views = 1,318 | Avg Retention = 101.6% | Total Subs Gained = +248
+- **Age Window `lifetime` (73 videos):** Avg Views = 1,321 | Avg Retention = 99.7% | Total Subs Gained = +248
 - **Highest Retention Videos:** `True Words In Real Life Telugu Whatsapp ` (267.9%, +0 subs) ; `True Words In Real Life Telugu Whatsapp ` (174.76%, +1 subs) ; `True Words In Real Life Telugu Whatsapp ` (154.72%, +7 subs)
 - **Most Shared Stories:** `True Words In Real Life Telugu Whatsapp ` (104 shares) ; `True Words In Real Life Telugu Whatsapp ` (56 shares)
 
@@ -24,7 +24,7 @@
 ## 3. Publishing Time Slot Analysis (IST)
 | Publish Hour (IST) | Videos | Avg Views | Avg Retention % | Total Subs Gained |
 | :--- | :---: | :---: | :---: | :---: |
-| 08:00 IST | 21 | 1,930 | 115.5% | +125 |
+| 08:00 IST | 21 | 1,940 | 109.0% | +125 |
 | 09:00 IST | 21 | 1,381 | 120.8% | +60 |
 | 15:00 IST | 7 | 815 | 69.9% | +25 |
 | 17:00 IST | 14 | 936 | 50.8% | +21 |
