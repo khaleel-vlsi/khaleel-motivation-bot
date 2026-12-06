@@ -11,23 +11,19 @@ is_short = (meta.get("mode", "short") == "short")
 
 va = AudioFileClip("voice.mp3")
 target_duration = min(va.duration, meta.get("max_clip_sec", 50.0)) if is_short else va.duration
-# Measure real voice energy envelope at 20Hz to auto-duck music whenever the narrator speaks!
-fps_env = 20
-voice_sub = va.subclip(0, target_duration)
-samples = voice_sub.to_soundarray(fps=4410)
-mono = np.mean(np.abs(samples), axis=1) if samples.ndim > 1 else np.abs(samples)
-step = max(int(4410 / fps_env), 1)
-env_raw = np.array([np.mean(mono[i:i+step]) for i in range(0, len(mono), step)])
-env_norm = np.clip(env_raw / (np.percentile(env_raw, 85) or 1.0), 0.0, 1.0)
 va.close()
 
 sr = 22050
 t = np.linspace(0, target_duration, int(sr * target_duration), endpoint=False)
 progress = np.clip(t / max(target_duration, 1.0), 0.0, 1.0)
-t_env = np.linspace(0, target_duration, len(env_norm), endpoint=False)
-voice_active = np.interp(t, t_env, env_norm)
-# Duck music down to 35% when speaking, swell up to 100% during dramatic pauses!
-duck_gain = 1.0 - 0.65 * voice_active
+
+# Auto-duck music during spoken sentences using exact SentenceBoundary timestamps!
+duck_gain = np.ones_like(t)
+timings = json.load(open("word_timings.json", encoding="utf-8")) if os.path.exists("word_timings.json") else []
+for item in timings:
+    s_t, e_t = item.get("start", 0.0), item.get("end", 0.0)
+    mask_sp = (t >= s_t) & (t <= e_t)
+    duck_gain[mask_sp] = 0.38
 
 chords = [[110.0, 130.81, 164.81], [87.31, 110.0, 130.81], [130.81, 164.81, 196.0], [98.0, 123.47, 146.83]]
 piano, strings = np.zeros_like(t), np.zeros_like(t)
@@ -43,7 +39,7 @@ for idx_b, start in enumerate(np.arange(0, target_duration, 2.4)):
         strings[mask] += (0.25 + 0.55 * progress[mask]) * np.sin(2 * np.pi * (freq * 2.0) * lt)
 
 wave = (piano + strings + sub) * duck_gain
-write_wav("bgm_ready.wav", sr, np.int16((wave / (np.max(np.abs(wave)) or 1.0)) * 0.26 * 32767))
+write_wav("bgm_ready.wav", sr, np.int16((wave / (np.max(np.abs(wave)) or 1.0)) * 0.25 * 32767))
 
 subject = meta.get("subject_name", "").strip()
 photo_count = 0
@@ -92,4 +88,4 @@ for kw in keywords:
             clip_count += 1
     except Exception:
         continue
-print(f"2B. Downloaded {clip_count} emotional motion clips with auto-ducked score!", flush=True)
+print(f"2B. Downloaded {clip_count} emotional motion clips!", flush=True)
