@@ -64,7 +64,7 @@ def build_ken_burns_photo_clip(img_path, duration_sec):
     return clip.resize(lambda t: 1.0 + 0.08 * (t / max(duration_sec, 0.1))).set_position("center")
 
 voice_audio = AudioFileClip("voice.mp3")
-target_duration = min(va.duration if (va := voice_audio) else 50.0, meta.get("max_clip_sec", 50.0)) if is_short else voice_audio.duration
+target_duration = min(voice_audio.duration, meta.get("max_clip_sec", 50.0)) if is_short else voice_audio.duration
 voice_audio = voice_audio.subclip(0, target_duration)
 final_audio = CompositeAudioClip([voice_audio.volumex(1.18), AudioFileClip("bgm_ready.wav")])
 
@@ -76,7 +76,8 @@ cut_limit = 2.6 if is_short else 6.5
 video_clips = []
 for vf in clip_files:
     try:
-        rc = VideoFileClip(vf).without_audio().subclip(0, min(VideoFileClip(vf).duration, cut_limit))
+        rc = VideoFileClip(vf).without_audio()
+        rc = rc.subclip(0, min(rc.duration, cut_limit))
         rc = rc.resize(height=H).crop(x_center=rc.w / 2, width=W, height=H) if is_short else rc.resize((W, H))
         video_clips.append(rc)
     except Exception:
@@ -93,7 +94,6 @@ while p_idx < len(photo_clips):
 
 base_video = concatenate_videoclips(mixed_clips, method="compose").subclip(0, target_duration)
 
-# Cinematic dark edge vignette + subtle brand watermark for cohesive documentary look
 vig = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 vd = ImageDraw.Draw(vig)
 for step in range(90):
@@ -107,21 +107,30 @@ def fmt_srt(sec):
     ms = int((sec - int(sec)) * 1000)
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
-# Build exact millisecond-synced caption chunks from edge_tts WordBoundary timestamps!
-word_timings = json.load(open("word_timings.json", encoding="utf-8")) if os.path.exists("word_timings.json") else []
+# Exact boundary-locked subtitle chunker (supports both SentenceBoundary & WordBoundary)
+timings = json.load(open("word_timings.json", encoding="utf-8")) if os.path.exists("word_timings.json") else []
 timed_chunks = []
-if word_timings:
-    group_size = 4 if is_short else 5
-    for i in range(0, len(word_timings), group_size):
-        grp = word_timings[i:i+group_size]
-        s_t = grp[0]["start"]
-        e_t = word_timings[i + group_size]["start"] if (i + group_size) < len(word_timings) else (grp[-1]["end"] + 0.35)
-        e_t = min(e_t, target_duration)
-        if s_t < target_duration and (e_t - s_t) >= 0.18:
-            timed_chunks.append((s_t, e_t, " ".join(w["word"] for w in grp)))
+chunk_words = 4 if is_short else 5
+
+if timings:
+    for item in timings:
+        s_t, e_t = item["start"], min(item["end"], target_duration)
+        if s_t >= target_duration or (e_t - s_t) < 0.15:
+            continue
+        words = item.get("text", "").split()
+        if not words:
+            continue
+        sub_phrases = [" ".join(words[i:i+chunk_words]) for i in range(0, len(words), chunk_words)]
+        tot_c = max(sum(len(sp) for sp in sub_phrases), 1)
+        cur = s_t
+        for sp in sub_phrases:
+            nxt = min(cur + (e_t - s_t) * (len(sp) / tot_c), target_duration)
+            if nxt - cur >= 0.15:
+                timed_chunks.append((cur, nxt, sp))
+            cur = nxt
 else:
     raw_phrases = [p.strip() for p in re.split(r'(?<=[.!?,;])\s+', script_text) if p.strip()]
-    phrases = [" ".join(p.split()[i:i+5]) for p in raw_phrases for i in range(0, len(p.split()), 5)]
+    phrases = [" ".join(p.split()[i:i+chunk_words]) for p in raw_phrases for i in range(0, len(p.split()), chunk_words)]
     total_chars = max(sum(len(p) for p in phrases), 1)
     cur_s = 0.0
     for phrase in phrases:
@@ -130,10 +139,7 @@ else:
             timed_chunks.append((cur_s, end_s, phrase))
         cur_s = end_s
 
-sub_clips = [
-    base_video,
-    ImageClip("vignette.png").set_start(0).set_duration(target_duration)
-]
+sub_clips = [base_video, ImageClip("vignette.png").set_start(0).set_duration(target_duration)]
 if is_short:
     top_banner = Image.new("RGBA", (W, 92), (180, 95, 10, 235))
     bd = ImageDraw.Draw(top_banner)
@@ -153,12 +159,11 @@ with open("captions.srt", "w", encoding="utf-8") as srt_out:
         cap_img.save(cap_path)
         sub_clips.append(ImageClip(cap_path).set_start(s_t).set_duration(e_t - s_t).set_position(("center", y_sub)))
 
-# Gold retention progress bar along bottom edge
 prog_bar = ColorClip(size=(W, 10), color=(245, 185, 45)).set_duration(target_duration)
 prog_bar = prog_bar.resize(lambda t: (max(2, int(W * (t / max(target_duration, 0.1)))), 10)).set_position((0, H - 10))
 sub_clips.append(prog_bar)
 
-print(f"3. Rendering pro mixed video with {len(timed_chunks)} exact word-synced subtitles...", flush=True)
+print(f"3. Rendering pro mixed video with {len(timed_chunks)} boundary-synced subtitles...", flush=True)
 final_video = CompositeVideoClip(sub_clips).set_audio(final_audio)
 final_video.write_videofile("youtube_ready_video.mp4", fps=24, codec="libx264", audio_codec="aac", logger=None)
 print("4. Pro video rendered cleanly! Handing off to upload.py...", flush=True)
