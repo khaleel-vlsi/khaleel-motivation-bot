@@ -32,7 +32,7 @@ if os.path.exists("competitor_outliers.json"):
         bps = [b for b in comp_data.get("viral_blueprints", []) if b.get("format") in (MODE, "short" if MODE == "short" else "long")]
         if bps:
             pick_bp = random.choice(bps)
-            competitor_angles = f"\nVIRAL NICHE OUTLIER INSPIRATION (Proven high-demand Telugu/Indian audience trigger — write 100% original verified story): Trigger={pick_bp.get('emotional_trigger')} | Hook Formula={pick_bp.get('hook_formula')} | Angle={pick_bp.get('original_story_angle')}\n"
+            competitor_angles = f"\nVIRAL NICHE OUTLIER INSPIRATION: Trigger={pick_bp.get('emotional_trigger')} | Hook Formula={pick_bp.get('hook_formula')} | Angle={pick_bp.get('original_story_angle')}\n"
             print("0C. Loaded viral competitor outlier blueprint:", pick_bp.get("emotional_trigger"), flush=True)
     except Exception:
         pass
@@ -81,7 +81,7 @@ prompt = f"""You are the lead Telugu motivational storyteller for 'Khaleel The M
 MANDATORY PILLAR: {chosen_pillar}
 {seq_note}{competitor_angles}{ana_note}Never repeat: {past_topics}
 RULES: Never invent fake facts about real people. Zero generic AI quotes. Use a 7-BEAT EMOTIONAL PROGRESSION in natural spoken Telugu (0-3s raw hook, relatable 2 AM struggle, verified real story, psychological insight, practical lesson, emotional climax, memorable ending). Length: {word_target}. Short 6-9 word sentences. NO headings, NO brackets, NO emojis in "script".
-Return ONLY valid JSON with keys: "title_options" (list of 3 titles under 55 chars, no #Shorts), "thumbnail_concepts" (list of 3 visual+text concepts), "top_badge" (2-3 ALL-CAPS words), "thumb_text" (3 ALL-CAPS words), "description" (Telugu+English description with hashtags), "tags" (list of 12 SEO tags), "video_keywords" (list of 14 cinematic 2-word Pixabay queries), "script" (spoken Telugu script)."""
+Return ONLY valid JSON with keys: "subject_name" (exact English Wikipedia/Wikimedia name of the real person featured, e.g. "A. P. J. Abdul Kalam", or "" if no specific person), "title_options" (list of 3 titles under 55 chars, no #Shorts), "thumbnail_concepts" (list of 3 visual+text concepts), "top_badge" (2-3 ALL-CAPS words), "thumb_text" (3 ALL-CAPS words), "description" (Telugu+English description with hashtags), "tags" (list of 12 SEO tags), "video_keywords" (list of 14 cinematic 2-word Pixabay queries), "script" (spoken Telugu script)."""
 
 pkg = None
 for m in client.models.list():
@@ -97,7 +97,7 @@ if not pkg:
     raise RuntimeError("Gemini busy; will retry next scheduled run.")
 
 titles = pkg.get("title_options", ["Khaleel The Motivation"])
-meta_out = dict(title=(titles[0] + extra_tag)[:95], title_options=titles, thumbnail_concepts=pkg.get("thumbnail_concepts", []), pillar=pillar_name, experiment_bucket=experiment_bucket, max_clip_sec=max_clip_sec, top_badge=pkg.get("top_badge", "MINDSET SHIFT"), description=pkg.get("description", ""), tags=pkg.get("tags", []), video_keywords=pkg.get("video_keywords", []), mode=MODE, script=pkg.get("script", ""), thumb_text=pkg.get("thumb_text", "RISE AGAIN"))
+meta_out = dict(subject_name=pkg.get("subject_name", "").strip(), title=(titles[0] + extra_tag)[:95], title_options=titles, thumbnail_concepts=pkg.get("thumbnail_concepts", []), pillar=pillar_name, experiment_bucket=experiment_bucket, max_clip_sec=max_clip_sec, top_badge=pkg.get("top_badge", "MINDSET SHIFT"), description=pkg.get("description", ""), tags=pkg.get("tags", []), video_keywords=pkg.get("video_keywords", []), mode=MODE, script=pkg.get("script", ""), thumb_text=pkg.get("thumb_text", "RISE AGAIN"))
 json.dump(meta_out, open("video_meta.json", "w", encoding="utf-8"), ensure_ascii=False)
 
 async def try_tts(txt, v):
