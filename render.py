@@ -11,9 +11,21 @@ is_short = (meta.get("mode", "short") == "short")
 W, H = (720, 1280) if is_short else (1280, 720)
 script_text = meta["script"]
 
-FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-if not os.path.exists(FONT_BOLD):
-    FONT_BOLD = None
+FONT_ENG = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+if not os.path.exists(FONT_ENG):
+    FONT_ENG = None
+
+FONT_TELUGU = None
+for candidate in [
+    "/usr/share/fonts/truetype/noto/NotoSansTelugu-Bold.ttf",
+    "/usr/share/fonts/truetype/noto/NotoSansTelugu-Regular.ttf",
+    "/usr/share/fonts/opentype/noto/NotoSansTelugu-Bold.ttf"
+]:
+    if os.path.exists(candidate):
+        FONT_TELUGU = candidate
+        break
+if not FONT_TELUGU:
+    FONT_TELUGU = FONT_ENG
 
 voice_audio = AudioFileClip("voice.mp3")
 target_duration = min(voice_audio.duration, meta.get("max_clip_sec", 50.0)) if is_short else voice_audio.duration
@@ -47,13 +59,13 @@ sub_clips = [base_video]
 if is_short:
     top_banner = Image.new("RGBA", (W, 95), (180, 95, 10, 235))
     bd = ImageDraw.Draw(top_banner)
-    font_top = ImageFont.truetype(FONT_BOLD, 38) if FONT_BOLD else ImageFont.load_default(size=38)
+    font_top = ImageFont.truetype(FONT_ENG, 38) if FONT_ENG else ImageFont.load_default(size=38)
     bd.text((W // 2, 47), meta.get("top_badge", "MINDSET SHIFT").upper(), fill=(255, 255, 255, 255), font=font_top, anchor="mm")
     top_banner.save("top_banner.png")
     sub_clips.append(ImageClip("top_banner.png").set_start(0).set_duration(target_duration).set_position(("center", 80)))
 
-font_sub = ImageFont.truetype(FONT_BOLD, 46) if FONT_BOLD else ImageFont.load_default(size=46)
-y_sub, box_h, cur_s = (860, 150, 0.0) if is_short else (555, 140, 0.0)
+font_sub = ImageFont.truetype(FONT_TELUGU, 44) if FONT_TELUGU else ImageFont.load_default(size=44)
+y_sub, box_h, cur_s = (860, 155, 0.0) if is_short else (550, 145, 0.0)
 
 with open("captions.srt", "w", encoding="utf-8") as srt_out:
     for idx, phrase in enumerate(phrases, 1):
@@ -86,7 +98,7 @@ if not is_short:
     comp = Image.alpha_composite(thumb_bg.convert("RGBA"), grad).convert("RGB")
     draw = ImageDraw.Draw(comp)
     draw.rectangle((0, 0, 22, 720), fill=(245, 165, 20))
-    font_thumb = ImageFont.truetype(FONT_BOLD, 88) if FONT_BOLD else ImageFont.load_default(size=88)
+    font_thumb = ImageFont.truetype(FONT_ENG, 88) if FONT_ENG else ImageFont.load_default(size=88)
     words = meta.get("thumb_text", "RISE AGAIN").upper().split()
     lines = [" ".join(words[i:i+2]) for i in range(0, len(words), 2)][:3]
     colors = [(255, 255, 255), (255, 220, 50), (255, 130, 50)]
