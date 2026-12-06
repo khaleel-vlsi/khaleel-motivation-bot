@@ -80,7 +80,7 @@ client = genai.Client(api_key=GEMINI_API_KEY)
 prompt = f"""You are the lead Telugu motivational storyteller for 'Khaleel The Motivation'.
 MANDATORY PILLAR: {chosen_pillar}
 {seq_note}{competitor_angles}{ana_note}Never repeat: {past_topics}
-RULES: Never invent fake facts about real people. Zero generic AI quotes. Use a 7-BEAT EMOTIONAL PROGRESSION in natural spoken Telugu (0-3s raw hook, relatable 2 AM struggle, verified real story, psychological insight, practical lesson, emotional climax, memorable ending). Length: {word_target}. Short 6-9 word sentences. NO headings, NO brackets, NO emojis in "script".
+RULES: Never invent fake facts about real people. Zero generic AI quotes. Use a 7-BEAT EMOTIONAL PROGRESSION in natural spoken Telugu (0-3s raw hook, relatable 2 AM struggle, verified real story, psychological insight, practical lesson, emotional climax, memorable ending). Length: {word_target}. Short 5-to-7 word sentences separated by periods. NO headings, NO brackets, NO emojis in "script".
 Return ONLY valid JSON with keys: "subject_name" (exact English Wikipedia/Wikimedia name of the real person featured, e.g. "A. P. J. Abdul Kalam", or "" if no specific person), "title_options" (list of 3 titles under 55 chars, no #Shorts), "thumbnail_concepts" (list of 3 visual+text concepts), "top_badge" (2-3 ALL-CAPS words), "thumb_text" (3 ALL-CAPS words), "description" (Telugu+English description with hashtags), "tags" (list of 12 SEO tags), "video_keywords" (list of 14 cinematic 2-word Pixabay queries), "script" (spoken Telugu script)."""
 
 pkg = None
@@ -108,10 +108,10 @@ async def try_tts(txt, v):
             ctype = ch.get("type")
             if ctype == "audio":
                 f.write(ch.get("data"))
-            elif ctype == "WordBoundary":
+            elif ctype in ("WordBoundary", "SentenceBoundary"):
                 start_s = ch.get("offset", 0) / 10_000_000.0
                 dur_s = ch.get("duration", 0) / 10_000_000.0
-                timings.append({"word": ch.get("text", ""), "start": round(start_s, 3), "end": round(start_s + dur_s, 3)})
+                timings.append({"type": ctype, "text": ch.get("text", ""), "start": round(start_s, 3), "end": round(start_s + dur_s, 3)})
     json.dump(timings, open("word_timings.json", "w", encoding="utf-8"), ensure_ascii=False)
     return len(timings)
 
@@ -122,7 +122,7 @@ for v_name in ["te-IN-MohanNeural", "te-IN-ShrutiNeural"]:
         try:
             w_cnt = asyncio.run(try_tts(script_text, v_name))
             if os.path.exists("voice.mp3") and os.path.getsize("voice.mp3") > 10000:
-                print(f"1. Generated Telugu voiceover ({experiment_bucket}, {w_cnt} exact word timestamps) with {v_name}", flush=True)
+                print(f"1. Generated Telugu voiceover ({experiment_bucket}, {w_cnt} boundary timestamps) with {v_name}", flush=True)
                 ok = True; break
         except Exception:
             time.sleep(2)
