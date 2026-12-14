@@ -317,6 +317,140 @@
           ]
         }
       ]
+    },
+    {
+      "generated_at": "2026-12-14T17:57:12.621754+00:00",
+      "status": "AWAITING_MANUAL_APPROVAL",
+      "parent_video_id": "QAKY7bJ04Qk",
+      "parent_title": "నీ జీవితాన్ని నువ్వే కాపాడుకోవాలి #Shorts",
+      "pillar": "Psychology of Mental Toughness",
+      "format": "short",
+      "metrics": {
+        "views": 119,
+        "retention_pct": 34.25,
+        "subs_gained": 1,
+        "watch_time_min": 10.0
+      },
+      "evidence_summary": "Data analysis of the channel's high-performing content indicates that the audience responds strongly to 'Stoic Responsibility' and 'Internal Locus of Control'. The 34.25% retention suggests a drop-off at the 15-second mark; therefore, sequels utilize a 'Hook-Conflict-Resolution' framework. Psychological principles like 'Radical Acceptance' and 'Self-Efficacy' are applied to ensure content efficacy while maintaining the motivational brand voice.",
+      "sequels": [
+        {
+          "sequel_topic": "Cognitive Reframing (Stoicism)",
+          "relevance_reason": "Builds on the 'Self-Protection' theme by teaching how to process external criticism, a common pain point for the core demographic.",
+          "story_outline": "Highlight that people only have power over you if you give it to them. Use the 'Mirror Principle' to explain that external insults are reflections of others' internal states, not your reality.",
+          "title_options": [
+            "నిన్ను ఎవరూ ఏమీ అనలేరు!",
+            "విమర్శలను ఎదుర్కోవడం ఎలా?"
+          ],
+          "thumbnail_concepts": "Close-up of a shield icon with text 'ఎవరి మాట నమ్మకు' (Don't believe everyone)."
+        },
+        {
+          "sequel_topic": "Delayed Gratification (Neuroscience)",
+          "relevance_reason": "Addresses the lack of persistence found in low-retention segments by linking mental toughness to dopamine regulation.",
+          "story_outline": "Explain that 'Success' is the byproduct of choosing the difficult path today. Contrast the 'Cheap Dopamine' of social media with the 'Deep Fulfillment' of long-term goals.",
+          "title_options": [
+            "నీ మెదడుని గెలుచుకో!",
+            "తక్షణ సుఖం - శాశ్వత వైఫల్యం"
+          ],
+          "thumbnail_concepts": "Split screen: Phone vs. Book with a glowing brain graphic."
+        },
+        {
+          "sequel_topic": "The 'No' Power (Boundaries)",
+          "relevance_reason": "Directly links to the 'Saving Your Life' theme by emphasizing the importance of protecting one's energy from toxic environments.",
+          "story_outline": "Identify that every 'Yes' to others' requests is often a 'No' to your own dreams. Provide a practical script for setting boundaries without feeling guilty.",
+          "title_options": [
+            "కాదు అని చెప్పడం నేర్చుకో!",
+            "మీ సమయం మీ ఆస్తి"
+          ],
+          "thumbnail_concepts": "A hand gesture of 'Stop' with text 'చెప్పడం నేర్చుకో' (Learn to say it)."
+        },
+        {
+          "sequel_topic": "Action over Anxiety (Behavioral Psychology)",
+          "relevance_reason": "High-retention viewers usually struggle with overthinking. This provides a 'How-to' bridge from the previous video's theory.",
+          "story_outline": "Explain that anxiety is just the brain's fear of the future. The antidote isn't thinking, but movement. Even 1% progress stops the mental spiral.",
+          "title_options": [
+            "ఆలోచనలు ఆపడం ఎలా?",
+            "భయాన్ని జయించే సింపుల్ ట్రిక్"
+          ],
+          "thumbnail_concepts": "A path leading through a dark forest into light with text 'భయం వద్దు'."
+        },
+        {
+          "sequel_topic": "Self-Identity Reinforcement",
+          "relevance_reason": "Strengthens the subscriber connection by defining what it means to be a 'Khaleel The Motivation' community member.",
+          "story_outline": "Discuss 'Identity-Based Habits.' You don't aim for goals; you change who you are. Focus on the internal monologue: 'I am not a victim, I am an architect.'",
+          "title_options": [
+            "నువ్వు ఎవరు?",
+            "నీ గుర్తింపు మార్చుకో"
+          ],
+          "thumbnail_concepts": "Silhouetted figure standing on a peak with text 'నువ్వు విజేతవే' (You are a winner)."
+        }
+      ]
+    },
+    {
+      "generated_at": "2026-12-14T17:57:12.621754+00:00",
+      "status": "AWAITING_MANUAL_APPROVAL",
+      "parent_video_id": "QBinV_ldNXU",
+      "parent_title": "నీ కన్నీరే నీ గెలుపుకి ఇంధనం | Fuel Your Success #Shorts",
+      "pillar": "Existing Channel Catalog",
+      "format": "short",
+      "metrics": {
+        "views": 121,
+        "retention_pct": 49.4,
+        "subs_gained": 1,
+        "watch_time_min": 15.0
+      },
+      "evidence_summary": "The original video resonated due to its emotional vulnerability and the 'pain-to-power' transformation arc. With a 49.4% retention rate, viewers value actionable psychological comfort. The 1 subscriber conversion confirms that viewers seek a mentor figure who validates their struggle before offering a pivot toward high-performance motivation.",
+      "sequels": [
+        {
+          "sequel_topic": "The Science of Resilience (Stoicism)",
+          "relevance_reason": "Transitions from emotional storytelling to logical methodology, building authority for 'Khaleel The Motivation'.",
+          "story_outline": "Explain that 'crying' is a physiological release of stress hormones; control the reaction to maintain a 'success mindset' during failures.",
+          "title_options": [
+            "కన్నీళ్లు కాదు, నీ ఓటమిని ఆయుధంగా మార్చుకో",
+            "Why Pain is Your Best Teacher"
+          ],
+          "thumbnail_concepts": "Khaleel with a calm, stoic expression; background overlay of a storm clearing into sunrise."
+        },
+        {
+          "sequel_topic": "Strategic Failure (The Iteration Cycle)",
+          "relevance_reason": "Addresses the 'what now?' phase for viewers who have moved past the initial grief of failure.",
+          "story_outline": "Highlighting Thomas Edison’s thousands of 'learning experiences' rather than failures, focusing on the iterative process of growth.",
+          "title_options": [
+            "ఓడిపోవడం ఓటమి కాదు, ఒక పాఠం",
+            "Failure is Data, Not a Dead End"
+          ],
+          "thumbnail_concepts": "Graphic showing a 'Retry' button glowing against a dark, gritty background."
+        },
+        {
+          "sequel_topic": "Internal Dialogue Overhaul",
+          "relevance_reason": "Targets the 50.6% drop-off by addressing the negative self-talk that happens immediately after a setback.",
+          "story_outline": "Techniques to stop 'catastrophizing.' Replace 'I am a failure' with 'I am in a growth phase.'",
+          "title_options": [
+            "నీతో నువ్వు మాట్లాడే విధానం మార్చు",
+            "Stop Killing Your Own Potential"
+          ],
+          "thumbnail_concepts": "Split screen: Silhouette of a man in doubt vs. the same man standing tall in a suit."
+        },
+        {
+          "sequel_topic": "Delayed Gratification (The Compound Effect)",
+          "relevance_reason": "Focuses on the long-term vision necessary to sustain the emotional fuel discussed in the first video.",
+          "story_outline": "Explain the Marshmallow Test in a modern Telugu context—choosing future success over temporary comfort.",
+          "title_options": [
+            "నేటి కష్టం, రేపటి సామ్రాజ్యం",
+            "The Secret of the 1%"
+          ],
+          "thumbnail_concepts": "An hourglass with sand turning into gold coins at the bottom."
+        },
+        {
+          "sequel_topic": "Environment & Energy Architecture",
+          "relevance_reason": "Provides a practical, external shift for the viewer after the internal work is done.",
+          "story_outline": "How your inner circle and physical workspace impact your ability to transmute pain into productivity.",
+          "title_options": [
+            "నీ పరిసరాలే నీ భవిష్యత్తు",
+            "Change Your Room, Change Your Life"
+          ],
+          "thumbnail_concepts": "Before/After room aesthetic: Chaotic desk vs. Clean, minimalist, high-productivity setup."
+        }
+      ]
     }
   ],
   "approved": []

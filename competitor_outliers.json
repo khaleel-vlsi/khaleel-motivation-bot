@@ -1,193 +1,193 @@
 {
-  "updated_at": "2026-12-07T12:00:55.740874+00:00",
+  "updated_at": "2026-12-14T17:57:29.581153+00:00",
   "outliers": [
+    {
+      "video_id": "lh8XTVtHFMg",
+      "title": "పేదవాడని ఎగతాళి చేశారు… IAS అయ్యి తిరిగొచ్చాడు! 😱 | Telugu Moral Story",
+      "channel": "Soundarya Official",
+      "format": "long",
+      "views": 313293,
+      "subs": 1740,
+      "outlier_multiplier": 180.05,
+      "engagement_rate": 0.42
+    },
+    {
+      "video_id": "9vlo6kKso2I",
+      "title": "RTC డ్రైవర్ కుమార్తె నుంచి Amazon Software Engineer వరకు! రూ.46 LPA ప్యాకేజీతో అద్భుత విజయం!#shorts",
+      "channel": "Trend Pulse Telugu",
+      "format": "short",
+      "views": 150873,
+      "subs": 1420,
+      "outlier_multiplier": 106.25,
+      "engagement_rate": 0.51
+    },
     {
       "video_id": "6dyoAZ3ilGk",
       "title": "ఆడవాళ్ల జీవితం మారాలంటే ఈ జపనీస్ రహస్యం తెలుసుకోండి! | ఇకిగాయ్ కథ | Motivational Telugu Story",
       "channel": "Subhavi Life",
       "format": "long",
-      "views": 210912,
-      "subs": 2790,
-      "outlier_multiplier": 75.6,
-      "engagement_rate": 0.81
+      "views": 261295,
+      "subs": 3020,
+      "outlier_multiplier": 86.52,
+      "engagement_rate": 0.76
     },
     {
       "video_id": "_ztFUNTEYA4",
       "title": "పెళ్లయిన మరుసటి రోజే విడాకులు కావాలన్నా భర్త.. భార్య చేసిన త్యాగం తెలిసాక.. | Heart Touching Story",
       "channel": "AN Story World Telugu",
       "format": "long",
-      "views": 63125,
-      "subs": 1370,
-      "outlier_multiplier": 46.08,
-      "engagement_rate": 0.41
+      "views": 66359,
+      "subs": 1430,
+      "outlier_multiplier": 46.4,
+      "engagement_rate": 0.42
     },
     {
       "video_id": "xVL1EA1T8mU",
       "title": "Nobody Is Coming to Save You | A Powerful Life Lesson | Telugu Motivation #Shorts",
       "channel": "Sanjeev Sai Darsh",
       "format": "short",
-      "views": 67543,
+      "views": 67553,
       "subs": 1600,
-      "outlier_multiplier": 42.21,
-      "engagement_rate": 2.94
+      "outlier_multiplier": 42.22,
+      "engagement_rate": 2.93
     },
     {
       "video_id": "TVImMTOnPv4",
       "title": "ఆ రోజులు చాలా బాగుంటాయి 🥹❤️ #shorts #success #study #motivation #studentlife #viral",
       "channel": "Golden Lyrics",
       "format": "short",
-      "views": 154561,
-      "subs": 4090,
-      "outlier_multiplier": 37.79,
-      "engagement_rate": 4.36
-    },
-    {
-      "video_id": "ytpLtdr-WDE",
-      "title": "Rich mindset 🤑",
-      "channel": "Nanistar Blogs",
-      "format": "short",
-      "views": 15692,
-      "subs": 500,
-      "outlier_multiplier": 31.38,
-      "engagement_rate": 3.23
+      "views": 171458,
+      "subs": 4140,
+      "outlier_multiplier": 41.41,
+      "engagement_rate": 4.33
     },
     {
       "video_id": "L0uahN1F9-M",
       "title": "\"ఎదుటివారిని మీ మాటలతోనే కట్టిపడేయడం ఎలా? | How to Improve Communication Skills in Telugu\"😱",
       "channel": "@LIFE LESSONS999",
       "format": "long",
-      "views": 166215,
-      "subs": 5750,
-      "outlier_multiplier": 28.91,
+      "views": 198560,
+      "subs": 5860,
+      "outlier_multiplier": 33.88,
       "engagement_rate": 0.0
     },
     {
-      "video_id": "dcngb1iD0yw",
-      "title": "తండ్రి డబ్బుతో షో చేయకు 💯 | Middle Class Motivation Telugu #shorts",
-      "channel": "mallireddy",
+      "video_id": "ytpLtdr-WDE",
+      "title": "Rich mindset 🤑",
+      "channel": "Nanistar Blogs",
       "format": "short",
-      "views": 10272,
-      "subs": 558,
-      "outlier_multiplier": 18.41,
-      "engagement_rate": 2.39
+      "views": 15755,
+      "subs": 500,
+      "outlier_multiplier": 31.51,
+      "engagement_rate": 3.24
     },
     {
       "video_id": "BZZLRYm-vdY",
       "title": "30 ఏళ్లు వచ్చాయి… ఇంకా ఏం సాధించలేదు? | జీవితాన్ని మార్చే మాటలు | Telugu Motivation #trivikram ",
       "channel": "Prakash Redddy",
       "format": "long",
-      "views": 322313,
-      "subs": 20100,
-      "outlier_multiplier": 16.04,
-      "engagement_rate": 0.91
+      "views": 409429,
+      "subs": 22000,
+      "outlier_multiplier": 18.61,
+      "engagement_rate": 0.85
     },
     {
       "video_id": "o8qbHLfu0zo",
       "title": "మీ జీవితాన్నే మార్చే అద్భుతమైన పాటలు ❤️ ఒక్కసారైనా తప్పకుండా వినండి | Life Changing Songs 2026",
       "channel": "మన Folk Sounds",
       "format": "long",
-      "views": 221255,
-      "subs": 16400,
-      "outlier_multiplier": 13.49,
-      "engagement_rate": 1.06
+      "views": 252885,
+      "subs": 17200,
+      "outlier_multiplier": 14.7,
+      "engagement_rate": 1.04
     },
     {
       "video_id": "qekoP-BC7o0",
       "title": "గెలిచేవరకు యుద్ధం చేయక తప్పదు! 🔥💯🥹 | #shorts #success #study #motivation #studentlife #viral",
       "channel": "Golden Lyrics",
       "format": "short",
-      "views": 49100,
-      "subs": 4090,
-      "outlier_multiplier": 12.0,
-      "engagement_rate": 4.21
+      "views": 55553,
+      "subs": 4140,
+      "outlier_multiplier": 13.42,
+      "engagement_rate": 4.2
     },
     {
-      "video_id": "GAoUuYRQbEU",
-      "title": "😢 చనిపోవాలనుకున్న అమ్మాయి చివరికి ఏం చేసిందో తెలుసా? | #shorts #inspiration #motivation #viral #yt",
-      "channel": "JMedia Trends ",
+      "video_id": "A0S9cAps_fc",
+      "title": "శివుడు చెప్పిన జీవిత సత్యం 🙏 ఎంత మంచిచేసినా కొందరు ఎందుకు మారరు? |Shiva Parvati Dialogue#ShivaQuotes",
+      "channel": "Nitya Alayam",
       "format": "short",
-      "views": 3281829,
-      "subs": 337000,
-      "outlier_multiplier": 9.74,
-      "engagement_rate": 1.48
+      "views": 111911,
+      "subs": 9630,
+      "outlier_multiplier": 11.62,
+      "engagement_rate": 1.99
+    },
+    {
+      "video_id": "dcngb1iD0yw",
+      "title": "తండ్రి డబ్బుతో షో చేయకు 💯 | Middle Class Motivation Telugu #shorts",
+      "channel": "mallireddy",
+      "format": "short",
+      "views": 10277,
+      "subs": 978,
+      "outlier_multiplier": 10.51,
+      "engagement_rate": 2.38
+    },
+    {
+      "video_id": "h1iVaDwYmSw",
+      "title": "Rich Places Shift Your Mindset & Abundance | Telugu Motivation #motivation",
+      "channel": "lokesh talks telugu",
+      "format": "short",
+      "views": 221607,
+      "subs": 23700,
+      "outlier_multiplier": 9.35,
+      "engagement_rate": 2.54
     },
     {
       "video_id": "oDWOGaiKdFQ",
       "title": "పేదవాడి వేషంలో వచ్చిన కోటీశ్వరుడు! చివరికి అందరి అసలు రంగు బయటపడింది 😱 | Telugu Moral Story",
       "channel": "Beyond The Story Telugu",
       "format": "long",
-      "views": 178431,
-      "subs": 20600,
-      "outlier_multiplier": 8.66,
-      "engagement_rate": 0.72
-    },
-    {
-      "video_id": "Ao2lwIqEapQ",
-      "title": "చివరికి ఏదీ మనతో రాదు! 💔 మనిషి జీవితం ఇదే నిజం | Telugu Life Lessons #shorts",
-      "channel": "◤  丂尺ᐯ ꜱᴩᴀᴄᴇ ◢\n",
-      "format": "short",
-      "views": 464102,
-      "subs": 79400,
-      "outlier_multiplier": 5.85,
-      "engagement_rate": 1.23
-    },
-    {
-      "video_id": "0lwzxXD3E4U",
-      "title": "Vijay Sethupathi Success Story | From Poverty to Stardom 🔥 #Shorts",
-      "channel": "Tejya Verse",
-      "format": "short",
-      "views": 426771,
-      "subs": 74500,
-      "outlier_multiplier": 5.73,
-      "engagement_rate": 0.0
-    },
-    {
-      "video_id": "20yUxkJ7Nhc",
-      "title": "🥹 ఒకప్పుడు తిండికి కష్టపడ్డారు..❤️|Village Cooking Team Success Story |#motivation  #viral  #shorts",
-      "channel": "JMedia Trends ",
-      "format": "long",
-      "views": 1504227,
-      "subs": 337000,
-      "outlier_multiplier": 4.46,
-      "engagement_rate": 3.59
+      "views": 190210,
+      "subs": 22000,
+      "outlier_multiplier": 8.65,
+      "engagement_rate": 0.7
     }
   ],
   "viral_blueprints": [
     {
       "format": "long",
-      "emotional_trigger": "Curiosity & Self-Improvement",
-      "hook_formula": "If [target audience] wants to change their life, they must know this hidden [foreign/ancient] secret!",
-      "original_story_angle": "Unlocking modern productivity and peace through ancient Scandinavian lifestyle philosophies, tailored for homemakers."
-    },
-    {
-      "format": "long",
-      "emotional_trigger": "Heartbreak & Redemption",
-      "hook_formula": "The husband demanded a divorce right after the wedding, but after learning what the wife sacrificed...",
-      "original_story_angle": "A newlywed arranged marriage tested by an unspoken past, revealing a profound act of silent devotion."
+      "emotional_trigger": "Indignation turning into vindication",
+      "hook_formula": "[Insult/Rejection faced] + [Dramatic turnaround/Success reveal] + [Shock/Incredulity exclamation]",
+      "original_story_angle": "A village dropout mocked for failing his intermediate exams quietly builds a logistics startup that eventually acquires the local transport company that once banned him."
     },
     {
       "format": "short",
-      "emotional_trigger": "Harsh Reality Check & Personal Responsibility",
-      "hook_formula": "Nobody is coming to save you. A powerful life lesson on taking absolute control.",
-      "original_story_angle": "Shattering the savior complex: Why waiting for a mentor, partner, or luck destroys potential."
+      "emotional_trigger": "Overcoming humble origins / Class mobility",
+      "hook_formula": "[Blue-collar parent's profession] to [High-flying corporate role] + [Exact high-income package/achievement disclosure]",
+      "original_story_angle": "From carrying his father's mason tools on a bicycle to clearing the civil services exam on his fourth attempt without coaching."
+    },
+    {
+      "format": "long",
+      "emotional_trigger": "Curiosity & Self-improvement via ancient/foreign philosophy",
+      "hook_formula": "[Demographic group's name] life needs to change? + Discover this [Foreign/Ancient] secret + [Curiosity loop storytelling tag]",
+      "original_story_angle": "Applying an ancient Nordic 'Sisu' framework to conquer chronic procrastination and build an independent business in 90 days."
+    },
+    {
+      "format": "long",
+      "emotional_trigger": "Heartbreak, sacrifice & hidden truth",
+      "hook_formula": "[Shocking marital or relationship crisis event] + [Partner's extreme demand] + [The hidden noble sacrifice revealed]",
+      "original_story_angle": "A wife demands a sudden legal separation on their honeymoon, only for the husband to discover she secretly donated a kidney to save his mother."
     },
     {
       "format": "short",
-      "emotional_trigger": "Nostalgia & Melancholy",
-      "hook_formula": "Those old days were so beautiful 🥹❤️ [Relatable marker of the past student/struggle life]",
-      "original_story_angle": "The bittersweet reality of late-night study sessions in a cramped room before career success arrives."
+      "emotional_trigger": "Harsh reality check & personal empowerment",
+      "hook_formula": "[Direct challenge to victim mentality: Nobody is coming...] + [Call to action/Life lesson] + [Empowerment keyword]",
+      "original_story_angle": "Waiting for a mentor or luck to save your career is a trap; the brutal truth about why you are your only emergency rescue."
     },
     {
       "format": "long",
-      "emotional_trigger": "Social Anxiety & Power Dynamics",
-      "hook_formula": "How to captivate and bind anyone with just your words! 😱 [Skill improvement promise]",
-      "original_story_angle": "Mastering the psychology of silence and persuasive articulation to command respect in corporate boardrooms."
-    },
-    {
-      "format": "long",
-      "emotional_trigger": "Mid-Life Crisis & Societal Pressure",
-      "hook_formula": "You turned 30... and still haven't achieved anything? Life-changing words for the lost generation.",
-      "original_story_angle": "Redefining success outside the traditional timeline, inspired by late-blooming cinematic legends."
+      "emotional_trigger": "Existential dread of aging & societal pressure",
+      "hook_formula": "[Milestone age crossed, e.g., Hit 30/40] + [Fear of unfulfillment: Still achieved nothing?] + [Mindset shift/Philosophical wisdom]",
+      "original_story_angle": "Turning 35 with zero savings and feeling like a failure? Why late bloomers actually build empires that outlast early prodigies."
     }
   ]
 }
