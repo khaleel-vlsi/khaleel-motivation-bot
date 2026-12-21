@@ -1,84 +1,74 @@
 {
-  "updated_at": "2026-12-14T17:57:29.581153+00:00",
+  "updated_at": "2026-12-21T09:33:26.846844+00:00",
   "outliers": [
-    {
-      "video_id": "lh8XTVtHFMg",
-      "title": "పేదవాడని ఎగతాళి చేశారు… IAS అయ్యి తిరిగొచ్చాడు! 😱 | Telugu Moral Story",
-      "channel": "Soundarya Official",
-      "format": "long",
-      "views": 313293,
-      "subs": 1740,
-      "outlier_multiplier": 180.05,
-      "engagement_rate": 0.42
-    },
-    {
-      "video_id": "9vlo6kKso2I",
-      "title": "RTC డ్రైవర్ కుమార్తె నుంచి Amazon Software Engineer వరకు! రూ.46 LPA ప్యాకేజీతో అద్భుత విజయం!#shorts",
-      "channel": "Trend Pulse Telugu",
-      "format": "short",
-      "views": 150873,
-      "subs": 1420,
-      "outlier_multiplier": 106.25,
-      "engagement_rate": 0.51
-    },
     {
       "video_id": "6dyoAZ3ilGk",
       "title": "ఆడవాళ్ల జీవితం మారాలంటే ఈ జపనీస్ రహస్యం తెలుసుకోండి! | ఇకిగాయ్ కథ | Motivational Telugu Story",
       "channel": "Subhavi Life",
       "format": "long",
-      "views": 261295,
-      "subs": 3020,
-      "outlier_multiplier": 86.52,
+      "views": 276316,
+      "subs": 3110,
+      "outlier_multiplier": 88.85,
       "engagement_rate": 0.76
+    },
+    {
+      "video_id": "VfavaPWrTL8",
+      "title": "The last house he built #telugustories #telugumoralstory #shorts",
+      "channel": "AVAA Stories",
+      "format": "short",
+      "views": 231602,
+      "subs": 3600,
+      "outlier_multiplier": 64.33,
+      "engagement_rate": 1.23
+    },
+    {
+      "video_id": "DaH5TRaVHfI",
+      "title": "మనల్ని మనం మర్చిపోతున్నామా? | జీవితంలో ప్రతి ఒక్కరూ తెలుసుకోవాల్సిన నిజం! 😢#viral #shorts #telugu",
+      "channel": "Nandhus Vibes27",
+      "format": "short",
+      "views": 269302,
+      "subs": 4590,
+      "outlier_multiplier": 58.67,
+      "engagement_rate": 1.92
     },
     {
       "video_id": "_ztFUNTEYA4",
       "title": "పెళ్లయిన మరుసటి రోజే విడాకులు కావాలన్నా భర్త.. భార్య చేసిన త్యాగం తెలిసాక.. | Heart Touching Story",
       "channel": "AN Story World Telugu",
       "format": "long",
-      "views": 66359,
-      "subs": 1430,
-      "outlier_multiplier": 46.4,
-      "engagement_rate": 0.42
-    },
-    {
-      "video_id": "xVL1EA1T8mU",
-      "title": "Nobody Is Coming to Save You | A Powerful Life Lesson | Telugu Motivation #Shorts",
-      "channel": "Sanjeev Sai Darsh",
-      "format": "short",
-      "views": 67553,
-      "subs": 1600,
-      "outlier_multiplier": 42.22,
-      "engagement_rate": 2.93
+      "views": 77060,
+      "subs": 1530,
+      "outlier_multiplier": 50.37,
+      "engagement_rate": 0.41
     },
     {
       "video_id": "TVImMTOnPv4",
       "title": "ఆ రోజులు చాలా బాగుంటాయి 🥹❤️ #shorts #success #study #motivation #studentlife #viral",
       "channel": "Golden Lyrics",
       "format": "short",
-      "views": 171458,
-      "subs": 4140,
-      "outlier_multiplier": 41.41,
-      "engagement_rate": 4.33
+      "views": 187525,
+      "subs": 4180,
+      "outlier_multiplier": 44.86,
+      "engagement_rate": 4.31
     },
     {
-      "video_id": "L0uahN1F9-M",
-      "title": "\"ఎదుటివారిని మీ మాటలతోనే కట్టిపడేయడం ఎలా? | How to Improve Communication Skills in Telugu\"😱",
-      "channel": "@LIFE LESSONS999",
-      "format": "long",
-      "views": 198560,
-      "subs": 5860,
-      "outlier_multiplier": 33.88,
-      "engagement_rate": 0.0
+      "video_id": "-nDGtmCvccg",
+      "title": "ఆర్టీసీ డ్రైవర్ కూతురి ఘన విజయం! ❤️",
+      "channel": "Yona Killo",
+      "format": "short",
+      "views": 48442,
+      "subs": 1220,
+      "outlier_multiplier": 39.71,
+      "engagement_rate": 0.44
     },
     {
       "video_id": "ytpLtdr-WDE",
       "title": "Rich mindset 🤑",
       "channel": "Nanistar Blogs",
       "format": "short",
-      "views": 15755,
+      "views": 15764,
       "subs": 500,
-      "outlier_multiplier": 31.51,
+      "outlier_multiplier": 31.53,
       "engagement_rate": 3.24
     },
     {
@@ -86,40 +76,60 @@
       "title": "30 ఏళ్లు వచ్చాయి… ఇంకా ఏం సాధించలేదు? | జీవితాన్ని మార్చే మాటలు | Telugu Motivation #trivikram ",
       "channel": "Prakash Redddy",
       "format": "long",
-      "views": 409429,
-      "subs": 22000,
-      "outlier_multiplier": 18.61,
-      "engagement_rate": 0.85
+      "views": 459908,
+      "subs": 23100,
+      "outlier_multiplier": 19.91,
+      "engagement_rate": 0.83
     },
     {
       "video_id": "o8qbHLfu0zo",
       "title": "మీ జీవితాన్నే మార్చే అద్భుతమైన పాటలు ❤️ ఒక్కసారైనా తప్పకుండా వినండి | Life Changing Songs 2026",
       "channel": "మన Folk Sounds",
       "format": "long",
-      "views": 252885,
-      "subs": 17200,
-      "outlier_multiplier": 14.7,
-      "engagement_rate": 1.04
+      "views": 275769,
+      "subs": 17700,
+      "outlier_multiplier": 15.58,
+      "engagement_rate": 1.02
+    },
+    {
+      "video_id": "-10tIOlwdX8",
+      "title": "ఒకప్పుడు జైలులో ఉన్న వ్యక్తి.. ఈరోజు ప్రపంచాన్నే ఏలుతున్నాడు! 🔥 | Robert Downey Jr.",
+      "channel": "MrSetti",
+      "format": "short",
+      "views": 149443,
+      "subs": 10900,
+      "outlier_multiplier": 13.71,
+      "engagement_rate": 1.72
     },
     {
       "video_id": "qekoP-BC7o0",
       "title": "గెలిచేవరకు యుద్ధం చేయక తప్పదు! 🔥💯🥹 | #shorts #success #study #motivation #studentlife #viral",
       "channel": "Golden Lyrics",
       "format": "short",
-      "views": 55553,
-      "subs": 4140,
-      "outlier_multiplier": 13.42,
+      "views": 57091,
+      "subs": 4180,
+      "outlier_multiplier": 13.66,
       "engagement_rate": 4.2
     },
     {
-      "video_id": "A0S9cAps_fc",
-      "title": "శివుడు చెప్పిన జీవిత సత్యం 🙏 ఎంత మంచిచేసినా కొందరు ఎందుకు మారరు? |Shiva Parvati Dialogue#ShivaQuotes",
-      "channel": "Nitya Alayam",
+      "video_id": "h1iVaDwYmSw",
+      "title": "Rich Places Shift Your Mindset & Abundance | Telugu Motivation #motivation",
+      "channel": "lokesh talks telugu",
       "format": "short",
-      "views": 111911,
-      "subs": 9630,
-      "outlier_multiplier": 11.62,
-      "engagement_rate": 1.99
+      "views": 230636,
+      "subs": 24200,
+      "outlier_multiplier": 9.53,
+      "engagement_rate": 2.55
+    },
+    {
+      "video_id": "GAoUuYRQbEU",
+      "title": "😢 చనిపోవాలనుకున్న అమ్మాయి చివరికి ఏం చేసిందో తెలుసా? | #shorts #inspiration #motivation #viral #yt",
+      "channel": "JMedia Trends ",
+      "format": "short",
+      "views": 3284618,
+      "subs": 356000,
+      "outlier_multiplier": 9.23,
+      "engagement_rate": 1.48
     },
     {
       "video_id": "dcngb1iD0yw",
@@ -127,67 +137,57 @@
       "channel": "mallireddy",
       "format": "short",
       "views": 10277,
-      "subs": 978,
-      "outlier_multiplier": 10.51,
+      "subs": 1470,
+      "outlier_multiplier": 6.99,
       "engagement_rate": 2.38
     },
     {
-      "video_id": "h1iVaDwYmSw",
-      "title": "Rich Places Shift Your Mindset & Abundance | Telugu Motivation #motivation",
-      "channel": "lokesh talks telugu",
+      "video_id": "92gxsR1SIEs",
+      "title": "అమెజాన్‌లో రూ 46 లక్షల జాబ్ సాధించిన తెలుగు అమ్మాయి!😃#Varalakahmi Prasanna#Success story#shorts",
+      "channel": "BTH Short",
       "format": "short",
-      "views": 221607,
-      "subs": 23700,
-      "outlier_multiplier": 9.35,
-      "engagement_rate": 2.54
-    },
-    {
-      "video_id": "oDWOGaiKdFQ",
-      "title": "పేదవాడి వేషంలో వచ్చిన కోటీశ్వరుడు! చివరికి అందరి అసలు రంగు బయటపడింది 😱 | Telugu Moral Story",
-      "channel": "Beyond The Story Telugu",
-      "format": "long",
-      "views": 190210,
-      "subs": 22000,
-      "outlier_multiplier": 8.65,
-      "engagement_rate": 0.7
+      "views": 98749,
+      "subs": 15700,
+      "outlier_multiplier": 6.29,
+      "engagement_rate": 0.0
     }
   ],
   "viral_blueprints": [
     {
       "format": "long",
-      "emotional_trigger": "Indignation turning into vindication",
-      "hook_formula": "[Insult/Rejection faced] + [Dramatic turnaround/Success reveal] + [Shock/Incredulity exclamation]",
-      "original_story_angle": "A village dropout mocked for failing his intermediate exams quietly builds a logistics startup that eventually acquires the local transport company that once banned him."
+      "emotional_trigger": "Curiosity & Practical Self-Improvement",
+      "hook_formula": "గృహిణులు లేదా మహిళలు తమ జీవితాన్ని పూర్తిగా మార్చుకోవడానికి ఈ [విదేశీ/పురాతన] రహస్యం తెలుసుకోవాల్సిందే!",
+      "original_story_angle": "ఒక సాధారణ మధ్యతరగతి గృహిణి తన రోజూవారీ బాధ్యతల మధ్య ఉక్కిరిబిక్కిరి అవుతూ, ప్రాచీన 'కైజెన్' లేదా జపనీస్ సమతుల్యతా సూత్రాన్ని ఉపయోగించి తనకంటూ ఒక ప్రత్యేక గుర్తింపును ఎలా తెచ్చుకుందనే దానిపై ఒక ఇన్‌స్పైరింగ్ స్టోరీ."
     },
     {
       "format": "short",
-      "emotional_trigger": "Overcoming humble origins / Class mobility",
-      "hook_formula": "[Blue-collar parent's profession] to [High-flying corporate role] + [Exact high-income package/achievement disclosure]",
-      "original_story_angle": "From carrying his father's mason tools on a bicycle to clearing the civil services exam on his fourth attempt without coaching."
-    },
-    {
-      "format": "long",
-      "emotional_trigger": "Curiosity & Self-improvement via ancient/foreign philosophy",
-      "hook_formula": "[Demographic group's name] life needs to change? + Discover this [Foreign/Ancient] secret + [Curiosity loop storytelling tag]",
-      "original_story_angle": "Applying an ancient Nordic 'Sisu' framework to conquer chronic procrastination and build an independent business in 90 days."
-    },
-    {
-      "format": "long",
-      "emotional_trigger": "Heartbreak, sacrifice & hidden truth",
-      "hook_formula": "[Shocking marital or relationship crisis event] + [Partner's extreme demand] + [The hidden noble sacrifice revealed]",
-      "original_story_angle": "A wife demands a sudden legal separation on their honeymoon, only for the husband to discover she secretly donated a kidney to save his mother."
+      "emotional_trigger": "Heart-wrenching Empathy & Regret",
+      "hook_formula": "చివరి క్షణంలో అతను కట్టిన ఆ ఒక్క ఇల్లు అందరి కన్నీళ్లు తెప్పిస్తుంది... #telugustories",
+      "original_story_angle": "తన జీవితమంతా పరులకోసమే కష్టపడి, చివరికి తనకోసం ఇల్లు కట్టుకునేసరికి సర్వస్వం కోల్పోయిన ఒక వృద్ధ ఆర్కిటెక్ట్ కథ; దీని ద్వారా స్వార్థం లేని త్యాగం విలువను తెలియజేయడం."
     },
     {
       "format": "short",
-      "emotional_trigger": "Harsh reality check & personal empowerment",
-      "hook_formula": "[Direct challenge to victim mentality: Nobody is coming...] + [Call to action/Life lesson] + [Empowerment keyword]",
-      "original_story_angle": "Waiting for a mentor or luck to save your career is a trap; the brutal truth about why you are your only emergency rescue."
+      "emotional_trigger": "Existential Identity Crisis",
+      "hook_formula": "డబ్బు సంపాదనలో పడి మనం మనల్ని మనం నిజంగానే మర్చిపోతున్నామా? 😢 ఈ నిజం ప్రతి ఒక్కరూ తెలుసుకోవాలి!",
+      "original_story_angle": "ఉదయం లేచింది మొదలు రాత్రి వరకు యాంత్రికంగా పనిచేస్తూ, అసలు తనకి ఇష్టమైన పనులేమిటో మర్చిపోయిన ఒక నగరవాసి ఆత్మపరిಶೋధన మరియు మార్పు."
     },
     {
       "format": "long",
-      "emotional_trigger": "Existential dread of aging & societal pressure",
-      "hook_formula": "[Milestone age crossed, e.g., Hit 30/40] + [Fear of unfulfillment: Still achieved nothing?] + [Mindset shift/Philosophical wisdom]",
-      "original_story_angle": "Turning 35 with zero savings and feeling like a failure? Why late bloomers actually build empires that outlast early prodigies."
+      "emotional_trigger": "Shock & Ultimate Sacrifice",
+      "hook_formula": "పెళ్లయిన వెంటనే ఆ భర్త విడాకులు కోరాడు.. కానీ భార్య పడిన ఆ అసలు మౌన వేదన తెలిస్తే గుండె ఆగిపోతుంది!",
+      "original_story_angle": "సమాజానికి ఒకలా కనిపించే దంపతుల వెనుక, భర్త జీవితాన్ని నిలబెట్టడం కోసం భార్య తన సొంత సర్వస్వాన్ని పణంగా పెట్టి చేసిన నిశ్శబ్ద త్యాగం మరియు దాని వెనుక ఉన్న ట్విస్ట్."
+    },
+    {
+      "format": "short",
+      "emotional_trigger": "Nostalgia & Bitter-sweet Memories",
+      "hook_formula": "ఆ రోజులు నిజంగానే తిరిగిరావాలనిపించే క్షణాలు ఇవి 🥹❤️ ప్రతి విద్యార్థి కంటతడి పెట్టించే నిజం!",
+      "original_story_angle": "బాధ్యతలు తెలియని చిన్ననాటి స్కూలు రోజులు మరియు భవిష్యత్తు భయంతో సతమతమయ్యే ప్రస్తుత యువత జీవితం మధ్య ఉన్న సున్నితమైన భావోద్వేగాల సంఘర్షణ."
+    },
+    {
+      "format": "long",
+      "emotional_trigger": "Anxiety of Aging & Societal Pressure",
+      "hook_formula": "వయసు 30 దాటింది.. ఇంకా ఏ సాధించలేదనే అభద్రతా భావంతో సతమతమవుతున్నారా? అయితే ఈ ఒక్క మాట వినండి!",
+      "original_story_angle": "సమాజం నిర్ణయించిన డెడ్‌లైన్స్‌కు భయపడి ఒత్తిడికి గురవుతున్న యువతకు, ప్రపంచంలో ఎంతోమంది దిగ్గజాలు తమ అసలైన ప్రయాణాన్ని ఆలస్యంగానే ప్రారంభించారనే వాస్తవాన్ని వివరిస్తూ మానసిక ధైర్యాన్ని ఇవ్వడం."
     }
   ]
 }
